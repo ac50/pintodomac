@@ -27,14 +27,29 @@ public enum TodoStatus {
 }
 
 extension Todo {
+    /// When a stored time takes effect on `day`, with the seconds dropped. A daily todo
+    /// repeats its time of day on every day; a one-off keeps its own date.
     public func occurrence(of time: Date?, on day: Date, calendar: Calendar) -> Date? {
-        nil
+        guard let time else { return nil }
+        let clock = calendar.dateComponents([.hour, .minute], from: time)
+        guard let hour = clock.hour, let minute = clock.minute else { return nil }
+        return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: isDaily ? day : time)
     }
 
     public func status(at now: Date, calendar: Calendar) -> TodoStatus {
-        .normal
+        if isDone { return .done }
+        if let due = occurrence(of: dueAt, on: now, calendar: calendar), due <= now { return .overdue }
+        if let remind = occurrence(of: remindAt, on: now, calendar: calendar), remind <= now { return .reminding }
+        return .normal
     }
 
+    /// Switching a daily todo to a one-off moves its times onto the day of `now`,
+    /// so they do not keep the stale date they were first set on.
     public mutating func setDaily(_ daily: Bool, at now: Date, calendar: Calendar) {
+        if isDaily && !daily {
+            remindAt = occurrence(of: remindAt, on: now, calendar: calendar)
+            dueAt = occurrence(of: dueAt, on: now, calendar: calendar)
+        }
+        isDaily = daily
     }
 }
