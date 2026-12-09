@@ -19,5 +19,5 @@ public struct Todo: Codable, Identifiable, Equatable {
         self.completedAt = completedAt
     }
 
-    public var isDone: Bool { false }
+    public var isDone: Bool { completedAt != nil }
 }
