@@ -46,13 +46,11 @@ struct TodoRow: View {
                 .textFieldStyle(.plain)
                 .focused($editing)
                 .onAppear { editing = true }
-                .onSubmit {
-                    model.change { $0.rename(todo.id, to: draft ?? "") }
-                    draft = nil
-                }
+                .onSubmit { commit() }
                 .onExitCommand { draft = nil }
+                // Clicking elsewhere keeps the edit, as renaming a file in Finder does.
                 .onChange(of: editing) { _, focused in
-                    if !focused { draft = nil }
+                    if !focused { commit() }
                 }
         } else {
             Text(todo.title)
@@ -60,6 +58,13 @@ struct TodoRow: View {
                 .lineLimit(2)
                 .onTapGesture(count: 2) { draft = todo.title }
         }
+    }
+
+    /// Saves the edited title once: Return and losing focus can both ask for it.
+    private func commit() {
+        guard let text = draft else { return }
+        draft = nil
+        model.change { $0.rename(todo.id, to: text) }
     }
 
     private var color: Color {
