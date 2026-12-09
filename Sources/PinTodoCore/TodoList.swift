@@ -75,8 +75,29 @@ public struct TodoList: Codable, Equatable {
     }
 }
 
+// MARK: Closing a day
+
 extension TodoList {
+    /// Closes every day before the day of `now` and returns the history rows to append:
+    /// one per daily todo for each day, and one per one-off on the day it was completed.
+    /// Dailies start each new day undone; completed one-offs leave the list.
     public mutating func settle(at now: Date, calendar: Calendar) -> [String] {
-        []
+        let today = Stamp.day(now, calendar)
+        guard var date = Stamp.noon(ofDay: day, calendar) else {
+            day = today
+            return []
+        }
+        var lines: [String] = []
+        var closing = Stamp.day(date, calendar)
+        while closing < today {
+            lines += todos.filter { $0.isDaily || $0.isDone }
+                .map { History.line(for: $0, day: closing, calendar: calendar) }
+            todos.removeAll { $0.isDone && !$0.isDaily }
+            for index in todos.indices { todos[index].completedAt = nil }
+            date = calendar.date(byAdding: .day, value: 1, to: date) ?? now
+            closing = Stamp.day(date, calendar)
+            day = closing
+        }
+        return lines
     }
 }
