@@ -1,10 +1,14 @@
 import PinTodoCore
 import SwiftUI
 
-/// One line of the list.
+/// One line of the list: tick, title, and the marks that say when it matters.
 struct TodoRow: View {
     let todo: Todo
     @ObservedObject var model: AppModel
+    /// The title being typed while editing in place; nil when not editing.
+    @State private var draft: String? = nil
+    @State private var showsSettings = false
+    @FocusState private var editing: Bool
 
     var body: some View {
         HStack(spacing: 6) {
@@ -15,14 +19,110 @@ struct TodoRow: View {
             }
             .buttonStyle(.plain)
 
+            title
+            Spacer(minLength: 4)
+            if todo.isDaily {
+                Image(systemName: "repeat").font(.caption)
+            }
+            if let time = timeLabel {
+                Text(time).font(.caption).monospacedDigit()
+            }
+        }
+        .foregroundStyle(color)
+        .contextMenu {
+            Button("设置…") { showsSettings = true }
+            Button("删除", role: .destructive) {
+                model.change { $0.remove(todo.id) }
+            }
+        }
+        .popover(isPresented: $showsSettings) {
+            TodoSettings(todo: current, calendar: model.calendar)
+        }
+    }
+
+    @ViewBuilder private var title: some View {
+        if draft != nil {
+            TextField("", text: Binding(get: { draft ?? "" }, set: { draft = $0 }))
+                .textFieldStyle(.plain)
+                .focused($editing)
+                .onAppear { editing = true }
+                .onSubmit {
+                    model.change { $0.rename(todo.id, to: draft ?? "") }
+                    draft = nil
+                }
+                .onExitCommand { draft = nil }
+                .onChange(of: editing) { _, focused in
+                    if !focused { draft = nil }
+                }
+        } else {
             Text(todo.title)
                 .strikethrough(todo.isDone)
                 .lineLimit(2)
-            Spacer(minLength: 4)
+                .onTapGesture(count: 2) { draft = todo.title }
         }
-        .contextMenu {
-            Button("删除", role: .destructive) {
-                model.change { $0.remove(todo.id) }
+    }
+
+    private var color: Color {
+        switch todo.status(at: model.now, calendar: model.calendar) {
+        case .normal: return .primary
+        case .reminding: return .orange
+        case .overdue: return .red
+        case .done: return .secondary
+        }
+    }
+
+    /// The deadline if there is one, otherwise the reminder; with the date when it is not today.
+    private var timeLabel: String? {
+        guard let moment = todo.occurrence(of: todo.dueAt ?? todo.remindAt, on: model.now,
+                                           calendar: model.calendar) else { return nil }
+        let today = model.calendar.isDate(moment, inSameDayAs: model.now)
+        return Stamp.string(moment, today ? "HH:mm" : "MM-dd HH:mm", model.calendar)
+    }
+
+    /// The todo as the list holds it now, so the settings never edit a stale copy.
+    private var current: Binding<Todo> {
+        Binding(
+            get: { model.list.todos.first { $0.id == todo.id } ?? todo },
+            set: { edited in model.change { $0.update(edited) } }
+        )
+    }
+}
+
+/// The three optional properties of a todo.
+private struct TodoSettings: View {
+    @Binding var todo: Todo
+    let calendar: Calendar
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Toggle("每天必做", isOn: Binding(
+                get: { todo.isDaily },
+                set: { todo.setDaily($0, at: Date(), calendar: calendar) }
+            ))
+            TimeField(title: "提醒时间", time: $todo.remindAt, showsDate: !todo.isDaily)
+            TimeField(title: "最晚完成", time: $todo.dueAt, showsDate: !todo.isDaily)
+        }
+        .padding()
+    }
+}
+
+/// A tick that turns a time on or off, and a picker for it while it is on.
+private struct TimeField: View {
+    let title: String
+    @Binding var time: Date?
+    let showsDate: Bool
+
+    var body: some View {
+        HStack {
+            Toggle(title, isOn: Binding(
+                get: { time != nil },
+                set: { time = $0 ? Date().addingTimeInterval(3600) : nil }
+            ))
+            Spacer()
+            if let value = time {
+                DatePicker("", selection: Binding(get: { value }, set: { time = $0 }),
+                           displayedComponents: showsDate ? [.date, .hourAndMinute] : [.hourAndMinute])
+                    .labelsHidden()
             }
         }
     }
