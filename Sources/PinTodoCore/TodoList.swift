@@ -74,3 +74,9 @@ public struct TodoList: Codable, Equatable {
         }
     }
 }
+
+extension TodoList {
+    public mutating func settle(at now: Date, calendar: Calendar) -> [String] {
+        []
+    }
+}
