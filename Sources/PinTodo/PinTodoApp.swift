@@ -1,11 +1,55 @@
 import AppKit
+import PinTodoCore
+import ServiceManagement
 import SwiftUI
 
 @main
 struct PinTodoApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @StateObject private var model = AppModel.shared
+
     var body: some Scene {
-        MenuBarExtra("PinTodo", systemImage: "checklist") {
+        MenuBarExtra {
+            Toggle("显示面板", isOn: $model.panelVisible)
+            Toggle("置顶", isOn: $model.pinned)
+            Toggle("开机自启", isOn: launchAtLogin)
+            Divider()
+            Button("打开数据文件夹") { NSWorkspace.shared.open(model.storage.directory) }
             Button("退出") { NSApp.terminate(nil) }
+        } label: {
+            let count = model.list.undone.count
+            if count > 0 {
+                Label("\(count)", systemImage: "checklist").labelStyle(.titleAndIcon)
+            } else {
+                Image(systemName: "checklist")
+            }
         }
+    }
+
+    /// Reads the real state from the system, so a failed registration leaves the item unticked.
+    private var launchAtLogin: Binding<Bool> {
+        Binding(
+            get: { SMAppService.mainApp.status == .enabled },
+            set: { enabled in
+                do {
+                    if enabled {
+                        try SMAppService.mainApp.register()
+                    } else {
+                        try SMAppService.mainApp.unregister()
+                    }
+                } catch {
+                    NSLog("PinTodo: %@", String(describing: error))
+                }
+                model.objectWillChange.send()
+            }
+        )
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var panel: TodoPanel?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        panel = TodoPanel(model: .shared)
     }
 }
