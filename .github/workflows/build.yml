@@ -9,11 +9,13 @@ on:
     inputs:
       runner:
         description: Runner label, for when the default pool has no capacity
-        default: macos-26
+        default: macos-26-intel
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    # An Intel runner on purpose: the arm64 pool is short on capacity. The app is
+    # still built for arm64 (scripts/bundle.sh cross-compiles and checks the result).
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     permissions:
       contents: write
     steps:
