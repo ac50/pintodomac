@@ -21,3 +21,20 @@ public struct Todo: Codable, Identifiable, Equatable {
 
     public var isDone: Bool { completedAt != nil }
 }
+
+public enum TodoStatus {
+    case normal, reminding, overdue, done
+}
+
+extension Todo {
+    public func occurrence(of time: Date?, on day: Date, calendar: Calendar) -> Date? {
+        nil
+    }
+
+    public func status(at now: Date, calendar: Calendar) -> TodoStatus {
+        .normal
+    }
+
+    public mutating func setDaily(_ daily: Bool, at now: Date, calendar: Calendar) {
+    }
+}
