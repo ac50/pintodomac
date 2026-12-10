@@ -18,6 +18,10 @@ final class AppModel: ObservableObject {
     let alerts = PassthroughSubject<Void, Never>()
     let calendar: Calendar
     let storage: Storage
+    /// Keeps the minute timer punctual while the panel is hidden or covered; App Nap
+    /// would otherwise slow it down and reminders would come late. The Mac can still sleep.
+    private let activity = ProcessInfo.processInfo.beginActivity(
+        options: .userInitiatedAllowingIdleSystemSleep, reason: "到点提醒")
 
     private init() {
         var calendar = Calendar(identifier: .gregorian)
