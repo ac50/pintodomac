@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Where a panel docked to the left or right screen edge sits, collapsed to a strip and open.
