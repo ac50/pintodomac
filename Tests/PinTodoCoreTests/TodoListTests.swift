@@ -119,4 +119,29 @@ final class TodoListTests: XCTestCase {
         let todo = Todo(title: "r", isDaily: true, remindAt: at("2026-12-01 09:00"))
         XCTAssertTrue(alerts(todo, after: "2026-12-09 08:59", upTo: "2026-12-09 09:00"))
     }
+
+    // MARK: Attention
+
+    private func attention(_ todos: [Todo]) -> TodoStatus {
+        TodoList(day: "2026-12-09", todos: todos).attention(at: now, calendar: cal)
+    }
+
+    func testAttentionIsNormalWhenNothingIsDue() {
+        XCTAssertEqual(attention([]), .normal)
+        XCTAssertEqual(attention([Todo(title: "a"), Todo(title: "r", remindAt: at("2026-12-09 11:00"))]), .normal)
+    }
+
+    func testAttentionIsRemindingOnceAReminderHasPassed() {
+        XCTAssertEqual(attention([Todo(title: "a"), Todo(title: "r", remindAt: at("2026-12-09 09:00"))]), .reminding)
+    }
+
+    func testAttentionOverdueWinsOverReminding() {
+        XCTAssertEqual(attention([Todo(title: "r", remindAt: at("2026-12-09 09:00")),
+                                  Todo(title: "d", dueAt: at("2026-12-09 09:30"))]), .overdue)
+    }
+
+    func testAttentionIgnoresDoneTodos() {
+        XCTAssertEqual(attention([Todo(title: "d", dueAt: at("2026-12-09 09:30"),
+                                       completedAt: at("2026-12-09 09:40"))]), .normal)
+    }
 }

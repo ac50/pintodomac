@@ -73,6 +73,11 @@ public struct TodoList: Codable, Equatable {
             }
         }
     }
+
+    /// The most urgent status among the todos at `now`: overdue, then reminding, otherwise normal.
+    public func attention(at now: Date, calendar: Calendar) -> TodoStatus {
+        .normal
+    }
 }
 
 // MARK: Closing a day
