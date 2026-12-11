@@ -76,7 +76,10 @@ public struct TodoList: Codable, Equatable {
 
     /// The most urgent status among the todos at `now`: overdue, then reminding, otherwise normal.
     public func attention(at now: Date, calendar: Calendar) -> TodoStatus {
-        .normal
+        let statuses = todos.map { $0.status(at: now, calendar: calendar) }
+        if statuses.contains(.overdue) { return .overdue }
+        if statuses.contains(.reminding) { return .reminding }
+        return .normal
     }
 }
 
