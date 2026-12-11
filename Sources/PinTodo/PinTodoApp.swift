@@ -12,6 +12,7 @@ struct PinTodoApp: App {
         MenuBarExtra {
             Toggle("显示面板", isOn: $model.panelVisible)
             Toggle("置顶", isOn: $model.pinned)
+            Toggle("贴边收起", isOn: $model.edgeDocked)
             Toggle("开机自启", isOn: launchAtLogin)
             Divider()
             Button("打开数据文件夹") { NSWorkspace.shared.open(model.storage.directory) }

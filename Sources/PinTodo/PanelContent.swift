@@ -1,19 +1,38 @@
 import AppKit
+import PinTodoCore
 import SwiftUI
 
 /// The panel's root view: a slim handle to move the panel by, then the list.
+/// While the panel is collapsed to its edge strip, a plain colour covers both.
 struct PanelContent: View {
     @ObservedObject var model: AppModel
 
     var body: some View {
-        VStack(spacing: 0) {
-            DragHandle()
-                .frame(height: 10)
-                .overlay {
-                    Capsule().fill(.tertiary).frame(width: 28, height: 4).allowsHitTesting(false)
-                }
-            TodoListView(model: model)
+        ZStack {
+            // The list stays in the tree while collapsed, so a half-typed title and the
+            // scroll position survive. Its minimum size keeps the strip from squeezing it.
+            VStack(spacing: 0) {
+                DragHandle()
+                    .frame(height: 10)
+                    .overlay {
+                        Capsule().fill(.tertiary).frame(width: 28, height: 4).allowsHitTesting(false)
+                    }
+                TodoListView(model: model)
+            }
+            .frame(minWidth: 200, minHeight: 160)
+            .opacity(model.collapsed ? 0 : 1)
+            .allowsHitTesting(!model.collapsed)
+
+            if model.collapsed {
+                stripColor
+            }
         }
+    }
+
+    /// Grey while nothing needs attention, otherwise the colour of the most urgent todo.
+    private var stripColor: Color {
+        let attention = model.list.attention(at: model.now, calendar: model.calendar)
+        return attention == .normal ? .gray : attention.color
     }
 }
 
