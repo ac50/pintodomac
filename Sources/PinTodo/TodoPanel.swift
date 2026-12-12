@@ -124,6 +124,8 @@ final class TodoPanel: NSPanel {
     private func alert() {
         model.panelVisible = true
         open(armed: false)
+        // Already open: open() did nothing, so it waits for the pointer here too.
+        if docked { stay = EdgeStay(armed: false) }
         NSSound(named: "Glass")?.play()
     }
 
@@ -145,7 +147,7 @@ final class TodoPanel: NSPanel {
     }
 
     private func collapse(animated: Bool) {
-        guard docked, !model.collapsed, let area = (screen ?? NSScreen.main)?.visibleFrame else { return }
+        guard docked, !model.collapsed, let area = home?.visibleFrame else { return }
         let dock = EdgeDock(panel: frame, in: area)
         self.dock = dock
         watch?.invalidate()
@@ -170,8 +172,8 @@ final class TodoPanel: NSPanel {
         guard model.collapsed, let dock else { return }
         stay = EdgeStay(armed: armed)
         model.collapsed = false
+        maxSize = NSSize(width: CGFloat(Float.greatestFiniteMagnitude), height: CGFloat(Float.greatestFiniteMagnitude))
         minSize = NSSize(width: 200, height: 160)
-        maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
         background.maskImage = Self.mask(radius: 10)
         setFrame(dock.panel, display: true, animate: isVisible)
         invalidateShadow()
@@ -184,20 +186,37 @@ final class TodoPanel: NSPanel {
         if stay.shouldClose(inside: inside, busy: isBusy, at: Date()) { collapse(animated: true) }
     }
 
-    /// Dragging or resizing, the settings popover, or typing within the last three seconds.
+    /// Dragging or resizing, the settings popover, a title being typed, or a key pressed
+    /// within the last three seconds.
     private var isBusy: Bool {
         NSEvent.pressedMouseButtons != 0
             || !(childWindows ?? []).isEmpty
-            || (isKeyWindow && Date().timeIntervalSince(lastKeyDown) < 3)
+            || (isKeyWindow && (isEditingText || Date().timeIntervalSince(lastKeyDown) < 3))
+    }
+
+    /// A title is half typed, or being composed in an input method, in one of the panel's fields.
+    private var isEditingText: Bool {
+        guard let editor = firstResponder as? NSTextView else { return false }
+        return !editor.string.isEmpty || editor.hasMarkedText()
     }
 
     /// The screens changed under the strip: puts it on an edge that is still there.
     private func refit() {
         guard docked, model.collapsed, let panel = dock?.panel,
-              let area = (screen ?? NSScreen.main)?.visibleFrame else { return }
+              let area = home?.visibleFrame else { return }
         let moved = EdgeDock(panel: panel, in: area)
         dock = moved
         setFrame(moved.strip, display: true)
+    }
+
+    /// The screen most of the panel is on, worked out from its frame: `screen` may be nil
+    /// while the window has not been shown yet or is hidden.
+    private var home: NSScreen? {
+        func overlap(_ screen: NSScreen) -> CGFloat {
+            let shared = screen.frame.intersection(frame)
+            return shared.isNull ? 0 : shared.width * shared.height
+        }
+        return NSScreen.screens.max { overlap($0) < overlap($1) } ?? NSScreen.main
     }
 
     // MARK: Shape
