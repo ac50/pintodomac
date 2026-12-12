@@ -28,7 +28,7 @@ struct TodoRow: View {
                 Text(time).font(.caption).monospacedDigit()
             }
         }
-        .foregroundStyle(color)
+        .foregroundStyle(todo.status(at: model.now, calendar: model.calendar).color)
         .contextMenu {
             Button("设置…") { showsSettings = true }
             Button("删除", role: .destructive) {
@@ -67,15 +67,6 @@ struct TodoRow: View {
         model.change { $0.rename(todo.id, to: text) }
     }
 
-    private var color: Color {
-        switch todo.status(at: model.now, calendar: model.calendar) {
-        case .normal: return .primary
-        case .reminding: return .orange
-        case .overdue: return .red
-        case .done: return .secondary
-        }
-    }
-
     /// The deadline if there is one, otherwise the reminder; with the date when it is not today.
     private var timeLabel: String? {
         guard let moment = todo.occurrence(of: todo.dueAt ?? todo.remindAt, on: model.now,
@@ -90,6 +81,18 @@ struct TodoRow: View {
             get: { model.list.todos.first { $0.id == todo.id } ?? todo },
             set: { edited in model.change { $0.update(edited) } }
         )
+    }
+}
+
+extension TodoStatus {
+    /// The colour a status is shown in: on a row, and on the strip of a docked panel.
+    var color: Color {
+        switch self {
+        case .normal: return .primary
+        case .reminding: return .orange
+        case .overdue: return .red
+        case .done: return .secondary
+        }
     }
 }
 

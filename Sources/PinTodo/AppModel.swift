@@ -13,6 +13,12 @@ final class AppModel: ObservableObject {
     @Published var pinned: Bool {
         didSet { UserDefaults.standard.set(pinned, forKey: "pinned") }
     }
+    /// Whether the panel docks to a screen edge and collapses to a strip there.
+    @Published var edgeDocked: Bool {
+        didSet { UserDefaults.standard.set(edgeDocked, forKey: "edgeDocked") }
+    }
+    /// True while the panel is drawn as its edge strip. The panel sets it; views only read it.
+    @Published var collapsed = false
 
     /// Fires when a reminder or a deadline comes due.
     let alerts = PassthroughSubject<Void, Never>()
@@ -30,6 +36,7 @@ final class AppModel: ObservableObject {
         self.calendar = calendar
         self.storage = storage
         _pinned = Published(initialValue: UserDefaults.standard.object(forKey: "pinned") as? Bool ?? true)
+        _edgeDocked = Published(initialValue: UserDefaults.standard.object(forKey: "edgeDocked") as? Bool ?? false)
         _list = Published(initialValue: storage.load() ?? TodoList(day: Stamp.day(Date(), calendar)))
 
         check()
