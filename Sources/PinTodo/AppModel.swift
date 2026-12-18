@@ -144,18 +144,17 @@ final class AppModel: ObservableObject {
 
     /// Switches 每天必做 at once (its own operation). Returns the session with dailyToggled set, and with
     /// remindAt and dueAt following the switch where the user has not touched them (left == opened).
+    /// A touched time stays touched; on daily → one-off it moves onto today at the user's clock time.
     func setDaily(_ id: UUID, _ on: Bool) -> EditSession? {
+        let record = board.todo(id)
         change { $0.setDaily(id, on, at: $1, calendar: calendar) }
-        guard var session = sessions[id], let todo = board.todo(id) else { return nil }
+        guard var session = sessions[id], let before = record, let after = board.todo(id) else { return nil }
+        // `now` is the time change() just gave Board.setDaily.
+        let shown = EditorValues.followingDailySwitch(opened: session.opened, left: session.left,
+                                                      before: before, after: after, at: now, calendar: calendar)
+        session.opened = shown.opened
+        session.left = shown.left
         session.dailyToggled = true
-        if session.left.remindAt == session.opened.remindAt {
-            session.opened.remindAt = todo.remindAt
-            session.left.remindAt = todo.remindAt
-        }
-        if session.left.dueAt == session.opened.dueAt {
-            session.opened.dueAt = todo.dueAt
-            session.left.dueAt = todo.dueAt
-        }
         sessions[id] = session
         return session
     }

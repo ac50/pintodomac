@@ -99,6 +99,65 @@ final class BoardTests: XCTestCase {
         XCTAssertFalse(board.order(at: now, calendar: cal).contains { $0.id == b })
     }
 
+    /// An editor open on a daily todo first set on an earlier day: 提醒时间 moved from 09:00 to 11:00, then
+    /// 每天必做 unticked. The touched time lands on today at 11:00, the same as unticking first; the untouched
+    /// deadline follows the record.
+    func testUntickingDailyMovesATouchedTimeOntoToday() {
+        var board = Board(todos: [Todo(id: a, title: "A", isDaily: true, remindAt: at("2026-12-01 09:00"),
+                                       dueAt: at("2026-12-01 18:00"), createdAt: at("2026-12-01 08:00"))])
+        let before = board.todo(a)!
+        let opened = EditorValues(before)
+        var left = opened
+        left.remindAt = at("2026-12-01 11:00:37")
+        let switchedAt = at("2026-12-12 08:30")
+        board.setDaily(a, false, at: switchedAt, calendar: cal)
+        let shown = EditorValues.followingDailySwitch(opened: opened, left: left, before: before,
+                                                      after: board.todo(a)!, at: switchedAt, calendar: cal)
+        XCTAssertEqual(shown.opened.remindAt, at("2026-12-01 09:00"))
+        XCTAssertEqual(shown.left.remindAt, at("2026-12-12 11:00"))
+        XCTAssertEqual(shown.opened.dueAt, at("2026-12-12 18:00"))
+        XCTAssertEqual(shown.left.dueAt, at("2026-12-12 18:00"))
+
+        let closedAt = at("2026-12-12 08:31")
+        board.finishEditing(a, opened: shown.opened, left: shown.left, dailyToggled: true, at: closedAt, calendar: cal)
+        XCTAssertEqual(board.todo(a)?.isDaily, false)
+        XCTAssertEqual(board.todo(a)?.remindAt, at("2026-12-12 11:00"))
+        XCTAssertEqual(board.todo(a)?.dueAt, at("2026-12-12 18:00"))
+        XCTAssertEqual(board.todo(a)?.status(at: closedAt, calendar: cal), TodoStatus.normal)
+        XCTAssertEqual(board.alerts(after: closedAt, upTo: at("2026-12-12 11:00"), calendar: cal), [a])
+    }
+
+    func testUntickingDailyKeepsATimeTurnedOff() {
+        var board = Board(todos: [Todo(id: a, title: "A", isDaily: true, remindAt: at("2026-12-01 09:00"),
+                                       createdAt: at("2026-12-01 08:00"))])
+        let before = board.todo(a)!
+        let opened = EditorValues(before)
+        var left = opened
+        left.remindAt = nil
+        board.setDaily(a, false, at: now, calendar: cal)
+        let shown = EditorValues.followingDailySwitch(opened: opened, left: left, before: before,
+                                                      after: board.todo(a)!, at: now, calendar: cal)
+        XCTAssertEqual(shown.opened.remindAt, at("2026-12-01 09:00"))
+        XCTAssertNil(shown.left.remindAt)
+    }
+
+    /// One-off → daily leaves the times as they are (5.5), touched or not.
+    func testTickingDailyLeavesATouchedTimeAsSet() {
+        var board = Board(todos: [Todo(id: a, title: "A", remindAt: at("2026-12-14 09:00"),
+                                       createdAt: at("2026-12-10 09:00"))])
+        let before = board.todo(a)!
+        let opened = EditorValues(before)
+        var left = opened
+        left.remindAt = at("2026-12-14 10:00")
+        board.setDaily(a, true, at: now, calendar: cal)
+        let shown = EditorValues.followingDailySwitch(opened: opened, left: left, before: before,
+                                                      after: board.todo(a)!, at: now, calendar: cal)
+        XCTAssertEqual(shown.opened.remindAt, at("2026-12-14 09:00"))
+        XCTAssertEqual(shown.left.remindAt, at("2026-12-14 10:00"))
+        XCTAssertNil(shown.opened.dueAt)
+        XCTAssertNil(shown.left.dueAt)
+    }
+
     func testToggleTicksADailyDoneYesterday() {
         var board = Board(todos: [Todo(id: a, title: "A", isDaily: true, completedAt: at("2026-12-11 20:00"),
                                        createdAt: at("2026-12-10 09:00"))])

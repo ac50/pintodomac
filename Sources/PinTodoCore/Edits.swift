@@ -124,3 +124,30 @@ extension Board {
         mark(.deletedAt, of: id, stamp: nextStamp(at: now))
     }
 }
+
+extension EditorValues {
+    /// What an open editor shows once 每天必做 has been switched (5.5); `before` and `after` are the record on
+    /// either side of Board.setDaily at `now`. A time the user has not touched (left == opened) follows the record.
+    /// A touched time stays touched, so the end of the editor still commits it; on daily → one-off it moves onto
+    /// today at the clock time the user chose, as the record's own times do, not onto the date it was first set on.
+    public static func followingDailySwitch(opened: EditorValues, left: EditorValues, before: Todo, after: Todo,
+                                            at now: Date, calendar: Calendar)
+        -> (opened: EditorValues, left: EditorValues) {
+        var opened = opened
+        var left = left
+        let toOneOff = before.isDaily && !after.isDaily
+        if left.remindAt == opened.remindAt {
+            opened.remindAt = after.remindAt
+            left.remindAt = after.remindAt
+        } else if toOneOff {
+            left.remindAt = before.occurrence(of: left.remindAt, on: now, calendar: calendar)
+        }
+        if left.dueAt == opened.dueAt {
+            opened.dueAt = after.dueAt
+            left.dueAt = after.dueAt
+        } else if toOneOff {
+            left.dueAt = before.occurrence(of: left.dueAt, on: now, calendar: calendar)
+        }
+        return (opened, left)
+    }
+}
