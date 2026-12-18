@@ -15,6 +15,7 @@ struct PinTodoApp: App {
             Toggle("贴边收起", isOn: $model.edgeDocked)
             Toggle("开机自启", isOn: launchAtLogin)
             Divider()
+            Button("同步…") { delegate.showSync() }
             Button("打开数据文件夹") { model.openDataFolder() }
             Button("退出") { NSApp.terminate(nil) }
         } label: {
@@ -49,8 +50,16 @@ struct PinTodoApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: TodoPanel?
+    private var syncWindow: SyncWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         panel = TodoPanel(model: .shared)
+    }
+
+    /// Creates the sync window once, then shows it.
+    func showSync() {
+        let window = syncWindow ?? SyncWindow(model: .shared)
+        syncWindow = window
+        window.present()
     }
 }
