@@ -111,3 +111,18 @@ private func specRecords(_ value: Any?) throws -> [Any] {
     guard let records = value as? [Any] else { throw SpecError(description: "records are not an array: \(value)") }
     return records
 }
+
+/// An id as the spec files write it; throws SpecError for anything that is not a UUID string.
+func specId(_ value: Any?) throws -> UUID {
+    guard let text = value as? String, let id = UUID(uuidString: text) else {
+        throw SpecError(description: "not an id: \(String(describing: value))")
+    }
+    return id
+}
+
+/// A list of ids; nil or a missing key is none.
+func specIds(_ value: Any?) throws -> [UUID] {
+    guard let value, !(value is NSNull) else { return [] }
+    guard let items = value as? [Any] else { throw SpecError(description: "ids are not an array: \(value)") }
+    return try items.map { try specId($0) }
+}

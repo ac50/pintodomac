@@ -70,7 +70,7 @@ extension Todo {
     }
 
     public func status(at now: Date, calendar: Calendar) -> TodoStatus {
-        if isDone { return .done }
+        if isDone(at: now, calendar: calendar) { return .done }
         if let due = occurrence(of: dueAt, on: now, calendar: calendar), due <= now { return .overdue }
         if let remind = occurrence(of: remindAt, on: now, calendar: calendar), remind <= now { return .reminding }
         return .normal
