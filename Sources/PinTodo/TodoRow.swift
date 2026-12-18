@@ -13,9 +13,9 @@ struct TodoRow: View {
     var body: some View {
         HStack(spacing: 6) {
             Button {
-                model.change { $0.toggle(todo.id, at: Date()) }
+                model.toggle(todo.id)
             } label: {
-                Image(systemName: todo.isDone ? "checkmark.circle.fill" : "circle")
+                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
             }
             .buttonStyle(.plain)
 
@@ -32,13 +32,15 @@ struct TodoRow: View {
         .contextMenu {
             Button("设置…") { showsSettings = true }
             Button("删除", role: .destructive) {
-                model.change { $0.remove(todo.id) }
+                model.delete(todo.id)
             }
         }
         .popover(isPresented: $showsSettings) {
-            TodoSettings(todo: current, calendar: model.calendar)
+            TodoSettings(model: model, id: todo.id)
         }
     }
+
+    private var isDone: Bool { todo.isDone(at: model.now, calendar: model.calendar) }
 
     @ViewBuilder private var title: some View {
         if draft != nil {
@@ -54,7 +56,7 @@ struct TodoRow: View {
                 }
         } else {
             Text(todo.title)
-                .strikethrough(todo.isDone)
+                .strikethrough(isDone)
                 .lineLimit(2)
                 .onTapGesture(count: 2) { draft = todo.title }
         }
@@ -64,7 +66,7 @@ struct TodoRow: View {
     private func commit() {
         guard let text = draft else { return }
         draft = nil
-        model.change { $0.rename(todo.id, to: text) }
+        model.rename(todo.id, to: text)
     }
 
     /// The deadline if there is one, otherwise the reminder; with the date when it is not today.
@@ -73,14 +75,6 @@ struct TodoRow: View {
                                            calendar: model.calendar) else { return nil }
         let today = model.calendar.isDate(moment, inSameDayAs: model.now)
         return Stamp.string(moment, today ? "HH:mm" : "MM-dd HH:mm", model.calendar)
-    }
-
-    /// The todo as the list holds it now, so the settings never edit a stale copy.
-    private var current: Binding<Todo> {
-        Binding(
-            get: { model.list.todos.first { $0.id == todo.id } ?? todo },
-            set: { edited in model.change { $0.update(edited) } }
-        )
     }
 }
 
@@ -96,21 +90,43 @@ extension TodoStatus {
     }
 }
 
-/// The three optional properties of a todo.
+/// The settings of one todo, edited in a session (5.5): 每天必做 switches at once, the rest is
+/// committed once, when the popover goes away.
 private struct TodoSettings: View {
-    @Binding var todo: Todo
-    let calendar: Calendar
+    @ObservedObject var model: AppModel
+    let id: UUID
+    @State private var session: EditSession? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Toggle("每天必做", isOn: Binding(
-                get: { todo.isDaily },
-                set: { todo.setDaily($0, at: Date(), calendar: calendar) }
-            ))
-            TimeField(title: "提醒时间", time: $todo.remindAt, showsDate: !todo.isDaily)
-            TimeField(title: "最晚完成", time: $todo.dueAt, showsDate: !todo.isDaily)
+            if let shown = session, let todo = model.board.todo(id) {
+                Toggle("每天必做", isOn: Binding(
+                    get: { todo.isDaily },
+                    set: { session = model.setDaily(id, $0) }
+                ))
+                TimeField(title: "提醒时间", time: left(\.remindAt, shown), showsDate: !todo.isDaily)
+                TimeField(title: "最晚完成", time: left(\.dueAt, shown), showsDate: !todo.isDaily)
+                Picker("紧急", selection: left(\.urgency, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
+                    .pickerStyle(.segmented)
+                Picker("重要", selection: left(\.importance, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
+                    .pickerStyle(.segmented)
+            }
         }
         .padding()
+        .onAppear { session = model.beginEditing(id) }
+        .onChange(of: session) { _, edited in
+            if let edited { model.updateEditing(id, edited) }
+        }
+        // The popover goes away when it is closed, when its row goes away, and when the app loses focus.
+        .onDisappear { model.endEditing(id) }
+    }
+
+    /// One of the values the user is leaving the popover with; `shown` stands in once the session is gone.
+    private func left<Value>(_ field: WritableKeyPath<EditorValues, Value>, _ shown: EditSession) -> Binding<Value> {
+        Binding(
+            get: { (session ?? shown).left[keyPath: field] },
+            set: { session?.left[keyPath: field] = $0 }
+        )
     }
 }
 

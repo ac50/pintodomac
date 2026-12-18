@@ -15,10 +15,10 @@ struct PinTodoApp: App {
             Toggle("贴边收起", isOn: $model.edgeDocked)
             Toggle("开机自启", isOn: launchAtLogin)
             Divider()
-            Button("打开数据文件夹") { NSWorkspace.shared.open(model.storage.directory) }
+            Button("打开数据文件夹") { model.openDataFolder() }
             Button("退出") { NSApp.terminate(nil) }
         } label: {
-            let count = model.list.undone.count
+            let count = model.undone.count
             if count > 0 {
                 Label("\(count)", systemImage: "checklist").labelStyle(.titleAndIcon)
             } else {
