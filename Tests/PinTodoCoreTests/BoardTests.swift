@@ -107,4 +107,12 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(board.todo(a)?.completedAt, tickedAt)
         XCTAssertEqual(board.results.first { $0.todoId == a && $0.day == "2026-12-12" }?.completedAt, tickedAt)
     }
+
+    func testCloseDaysReportsWhetherAnythingChanged() {
+        var board = Board()
+        let moment = at("2026-12-12 09:00")
+        XCTAssertTrue(board.closeDays(at: moment, calendar: cal))
+        XCTAssertEqual(board.state.lastClosedDay, "2026-12-11")
+        XCTAssertFalse(board.closeDays(at: moment, calendar: cal))
+    }
 }
