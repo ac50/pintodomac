@@ -10,3 +10,11 @@ final class ExportSpecTests: XCTestCase {
         }
     }
 }
+
+final class TmpDiag: XCTestCase {
+    func testDiag() throws {
+        let c = try specCases("export.json")[0]
+        let s = c["csv"] as! String
+        XCTFail("DIAG first scalars: \(s.unicodeScalars.prefix(3).map { String($0.value, radix: 16) }) utf8: \(s.utf8.prefix(6).map { $0 })")
+    }
+}
