@@ -98,4 +98,13 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(board.todo(b)?.position, "V")
         XCTAssertFalse(board.order(at: now, calendar: cal).contains { $0.id == b })
     }
+
+    func testToggleTicksADailyDoneYesterday() {
+        var board = Board(todos: [Todo(id: a, title: "A", isDaily: true, completedAt: at("2026-12-11 20:00"),
+                                       createdAt: at("2026-12-10 09:00"))])
+        let tickedAt = at("2026-12-12 09:00:30")
+        board.toggle(a, at: tickedAt, calendar: cal)
+        XCTAssertEqual(board.todo(a)?.completedAt, tickedAt)
+        XCTAssertEqual(board.results.first { $0.todoId == a && $0.day == "2026-12-12" }?.completedAt, tickedAt)
+    }
 }
