@@ -16,10 +16,10 @@ extension Board {
 
         var day = last
         while day < yesterday {
-            guard let next = WireTime.day(day, plus: 1, calendar: calendar),
-                  let nextMidnight = WireTime.start(ofDay: next, calendar: calendar) else { break }
-            day = next
-            let closing = next
+            guard let closing = WireTime.day(day, plus: 1, calendar: calendar),
+                  let after = WireTime.day(closing, plus: 1, calendar: calendar),
+                  let nextMidnight = WireTime.start(ofDay: after, calendar: calendar) else { break }
+            day = closing
             let limit = Int64((nextMidnight.timeIntervalSince1970 * 1000).rounded())
             for todo in todos where todo.isDaily
                 && todo.createdAt < nextMidnight
