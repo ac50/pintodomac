@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+import PinTodoCore
 
 /// The verbatim copy of pintodoserver/spec-tests inside the test bundle.
 let specDirectory: URL = Bundle.module.url(forResource: "spec-tests", withExtension: nil)!
