@@ -86,3 +86,11 @@ func specCalendar(_ zone: Any) throws -> Calendar {
     calendar.timeZone = timeZone
     return calendar
 }
+
+/// A time string read by WireTime.parse; throws SpecError otherwise.
+func specTime(_ value: Any) throws -> Date {
+    guard let text = value as? String, let time = WireTime.parse(text) else {
+        throw SpecError(description: "not a time: \(value)")
+    }
+    return time
+}
