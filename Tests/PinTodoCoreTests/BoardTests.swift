@@ -227,4 +227,83 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(attention([Todo(title: "d", dueAt: at("2026-12-09 09:30"),
                                        completedAt: at("2026-12-09 09:40"))]), .normal)
     }
+
+    // MARK: Sync
+
+    private func row(_ id: UUID, _ day: String, pending: Set<ResultField> = [.completedAt],
+                     rejected: Bool = false) -> DayResult {
+        return DayResult(todoId: id, day: day, title: "R", isDaily: true, urgency: 2, importance: 2,
+                         remindAt: nil, dueAt: nil, completedAt: nil, pending: pending, rejected: rejected)
+    }
+
+    func testOutgoingStopsAtTheLimitAndSkipsRejected() {
+        let refused = Todo(title: "refused", pending: [.title], rejected: true)
+        let board = Board(todos: [refused] + (0..<250).map { _ in Todo(title: "t", pending: [.title]) })
+        let batch = board.outgoing()
+        XCTAssertEqual(batch.todos.count, 200)
+        XCTAssertFalse(batch.todos.contains { $0.id == refused.id })
+        XCTAssertEqual(batch.sent.count, 200)
+    }
+
+    func testOutgoingKeepsATodoWithItsResults() {
+        let t1 = Todo(id: a, title: "T1", pending: [.title])
+        let t2 = Todo(id: b, title: "T2", pending: [.title])
+        let board = Board(todos: [t1, t2], results: [row(b, "2026-12-10"), row(b, "2026-12-11"),
+                                                     row(a, "2026-12-10"), row(a, "2026-12-11")])
+        let batch = board.outgoing(limit: 3)
+        XCTAssertEqual(batch.todos, [t1])
+        XCTAssertEqual(batch.results, [row(a, "2026-12-10"), row(a, "2026-12-11")])
+    }
+
+    func testOutgoingRemembersTheStampsSent() {
+        var stamps = TodoField.zeroStamps
+        stamps[.title] = 7
+        let todo = Todo(title: "t", stamps: stamps, pending: [.title])
+        let sent: [String: Int64] = ["title": 7, "isDaily": 0, "remindAt": 0, "dueAt": 0, "completedAt": 0,
+                                     "urgency": 0, "importance": 0, "position": 0, "deletedAt": 0]
+        XCTAssertEqual(Board(todos: [todo]).outgoing().sent, [SentRecord(key: todo.key, stamps: sent)])
+    }
+
+    func testRestartMarksEverythingPending() {
+        var board = Board(todos: [Todo(id: a, title: "A")], results: [row(a, "2026-12-11", pending: [], rejected: true)],
+                          state: DeviceState(epoch: "e1", lastSeq: 12))
+        XCTAssertEqual(board.rejectedCount, 1)
+        board.restart(epoch: nil)
+        XCTAssertEqual(board.todo(a)?.pending, Set(TodoField.allCases))
+        XCTAssertEqual(board.results.first?.pending, Set(ResultField.allCases))
+        XCTAssertEqual(board.results.first?.rejected, false)
+        XCTAssertEqual(board.state.lastSeq, 0)
+        XCTAssertNil(board.state.epoch)
+        XCTAssertEqual(board.rejectedCount, 0)
+    }
+
+    /// The server came back from an older backup: its title is older than the one here, and the one here
+    /// was already uploaded. Restarting first keeps the newer value and sends it again.
+    func testRestartKeepsTheNewerLocalValue() throws {
+        let created = at("2026-12-10 09:00")
+        var newer = TodoField.zeroStamps
+        newer[.title] = 2000
+        var older = TodoField.zeroStamps
+        older[.title] = 1000
+        let backup = Todo(id: a, title: "旧", createdAt: created, stamps: older)
+        let other = Todo(id: b, title: "N", createdAt: created)
+        var board = Board(todos: [Todo(id: a, title: "新", createdAt: created, stamps: newer)],
+                          state: DeviceState(epoch: "e1", lastSeq: 12))
+        let response = try SyncResponse(wire: [
+            "epoch": "e2", "seq": 3, "more": false, "clock": 0,
+            "todos": [backup.wire(local: false), other.wire(local: false)],
+            "results": [Any](), "rejected": [Any](),
+        ] as [String: Any])
+
+        let outcome = board.apply(response, sent: [], since: 12)
+        XCTAssertTrue(outcome.restart)
+        XCTAssertTrue(outcome.syncAgain)
+        XCTAssertEqual(board.todo(a)?.title, "新")
+        XCTAssertEqual(board.todo(a)?.stamps[.title], 2000)
+        XCTAssertEqual(board.todo(a)?.pending, Set(TodoField.allCases))
+        XCTAssertEqual(board.todo(b), other)
+        XCTAssertEqual(board.todo(b)?.pending, [])
+        XCTAssertEqual(board.state.lastSeq, 0)
+        XCTAssertEqual(board.state.epoch, "e2")
+    }
 }
