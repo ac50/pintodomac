@@ -27,6 +27,23 @@ final class AppModel: ObservableObject {
     }
     /// True while the panel is drawn as its edge strip. The panel sets it; views only read it.
     @Published var collapsed = false
+    /// The sync server, its token and the switch (5.11). A new address or token starts over (5.9 重新开始):
+    /// a local step, with no request of its own; the engine then syncs if sync is on.
+    @Published var syncSettings: SyncSettings {
+        didSet {
+            UserDefaults.standard.set(syncSettings.enabled, forKey: "syncEnabled")
+            UserDefaults.standard.set(syncSettings.server, forKey: "syncServer")
+            UserDefaults.standard.set(syncSettings.token, forKey: "syncToken")
+            if syncSettings.server != oldValue.server || syncSettings.token != oldValue.token {
+                board.restart(epoch: nil)
+                save()
+            }
+            engine.apply(syncSettings)
+            refreshSyncStatus()
+        }
+    }
+    /// The sync window's status line (5.11).
+    @Published private(set) var syncStatus = ""
 
     /// Fires when a reminder or a deadline comes due.
     let alerts = PassthroughSubject<Void, Never>()
@@ -42,6 +59,9 @@ final class AppModel: ObservableObject {
     /// The open 设置… popovers by todo. Not published: dragging a date would redraw the whole list.
     private var sessions: [UUID: EditSession] = [:]
     private var subscriptions: Set<AnyCancellable> = []
+    private lazy var engine = SyncEngine(model: self)
+    /// A check is waiting for its sync (5.7 step 1); checks asked for meanwhile are that check.
+    private var checkWaiting = false
 
     private init() {
         var calendar = Calendar(identifier: .gregorian)
@@ -51,10 +71,17 @@ final class AppModel: ObservableObject {
         self.storage = storage
         _pinned = Published(initialValue: UserDefaults.standard.object(forKey: "pinned") as? Bool ?? true)
         _edgeDocked = Published(initialValue: UserDefaults.standard.object(forKey: "edgeDocked") as? Bool ?? false)
+        _syncSettings = Published(initialValue: SyncSettings(
+            enabled: UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? false,
+            server: UserDefaults.standard.string(forKey: "syncServer") ?? "",
+            token: UserDefaults.standard.string(forKey: "syncToken") ?? ""))
         let board = storage.loadBoard()
         _board = Published(initialValue: board)
         saved = board
 
+        // Before the first check, so the check at launch syncs first too.
+        engine.apply(syncSettings)
+        refreshSyncStatus()
         check()
         let nextMinute = calendar.nextDate(after: Date(), matching: DateComponents(second: 0),
                                            matchingPolicy: .nextTime) ?? Date()
@@ -88,17 +115,51 @@ final class AppModel: ObservableObject {
     var undone: [Todo] { board.undone(at: now, calendar: calendar) }
     var done: [Todo] { board.done(at: now, calendar: calendar) }
 
-    /// Closes finished days, raises reminders that came due since the last check, and moves the clock (5.7).
+    /// A check (5.7): syncs first when it should and waits for that at most SyncTiming.preCheckWait, then finishCheck.
     /// Runs at launch, every minute, on waking, when the clock or time zone changes, and when the app becomes active.
     func check() {
-        let now = Date()
-        let lastClosedDay = board.state.lastClosedDay
-        board.closeDays(at: now, calendar: calendar)
-        save()
-        if board.state.lastClosedDay != lastClosedDay {
-            attempt { try storage.writeHistory(board.historyCSV(at: now, calendar: calendar)) }
+        guard !checkWaiting else { return }
+        checkWaiting = true
+        // Called exactly once, maybe at once, so the mark is always cleared.
+        engine.syncBeforeCheck { [weak self] in
+            self?.checkWaiting = false
+            self?.finishCheck()
         }
-        raiseAlerts(upTo: now)
+    }
+
+    // MARK: Sync
+
+    /// The next request: records waiting to go up and how they looked (5.9 step 1). Makes the deviceId on first use.
+    func makeSyncBatch() -> (request: SyncRequest, sent: [SentRecord]) {
+        let deviceId: String
+        if let known = board.state.deviceId, !known.isEmpty {
+            deviceId = known
+        } else {
+            deviceId = UUID().uuidString
+            board.state.deviceId = deviceId
+            save()
+        }
+        let batch = board.outgoing()
+        let request = SyncRequest(deviceId: deviceId, since: board.state.lastSeq,
+                                  todos: batch.todos, results: batch.results)
+        return (request: request, sent: batch.sent)
+    }
+
+    /// Lays an answer over the board and saves it, records before state.json (5.9 step 2), and redraws.
+    /// Not a local change: what comes next is the engine's to decide.
+    func applySync(_ response: SyncResponse, sent: [SentRecord], since: Int64) -> ApplyOutcome {
+        let outcome = board.apply(response, sent: sent, since: since)
+        save()
+        refreshSyncStatus()
+        return outcome
+    }
+
+    /// Rebuilds syncStatus from the settings, how the engine stands and the rejected marks.
+    func refreshSyncStatus() {
+        let line = SyncStatusLine.text(settings: syncSettings, outcome: engine.outcome, connected: engine.connected,
+                                       lastSuccess: engine.lastSuccess, rejectedCount: board.rejectedCount,
+                                       calendar: calendar)
+        if line != syncStatus { syncStatus = line }
     }
 
     // MARK: Local operations
@@ -176,13 +237,31 @@ final class AppModel: ObservableObject {
 
     // MARK: Private
 
+    /// 5.7 steps 2 to 4: closes finished days, raises reminders that came due since the last check, moves the clock.
+    private func finishCheck() {
+        let now = Date()
+        let lastClosedDay = board.state.lastClosedDay
+        let results = board.results
+        board.closeDays(at: now, calendar: calendar)
+        save()
+        if board.results != results { engine.localChange() }
+        if board.state.lastClosedDay != lastClosedDay {
+            attempt { try storage.writeHistory(board.historyCSV(at: now, calendar: calendar)) }
+        }
+        raiseAlerts(upTo: now)
+    }
+
     /// Raises due alerts on the data as it was (5.7), applies `body` with the current time, saves what changed.
-    /// A local change never closes days and never waits.
+    /// A local change never closes days and never waits; a changed todo or result is synced soon after.
     private func change(_ body: (inout Board, Date) -> Void) {
         let now = Date()
         raiseAlerts(upTo: now)
+        let before = board
         body(&board, now)
         save()
+        if board.todos != before.todos || board.results != before.results { engine.localChange() }
+        // An edit clears a rejected mark, which the status line counts.
+        refreshSyncStatus()
     }
 
     /// 5.7 steps 3 and 4: alerts for what came due after the last check, up to and including `now`;
