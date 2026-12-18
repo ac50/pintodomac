@@ -58,4 +58,44 @@ final class BoardTests: XCTestCase {
         board.moveUndone(a, to: 1, at: now, calendar: cal)
         XCTAssertEqual(board, before)
     }
+
+    private func levels(_ importance: Int, title: String = "") -> EditorValues {
+        return EditorValues(title: title, remindAt: nil, dueAt: nil, urgency: 2, importance: importance)
+    }
+
+    func testFinishEditingPlacesWhenImportanceRises() {
+        var board = board()
+        board.finishEditing(c, opened: levels(2), left: levels(3), dailyToggled: false, at: now, calendar: cal)
+        XCTAssertEqual(board.todo(c)?.importance, 3)
+        XCTAssertEqual(order(board), [c, a, b])
+        XCTAssertEqual(board.todo(c)?.position, "7")
+        XCTAssertEqual(board.todo(c)?.pending, [.importance, .position])
+    }
+
+    func testFinishEditingWithoutARankChangeLeavesThePosition() {
+        var board = board()
+        board.finishEditing(b, opened: levels(2, title: "B"), left: levels(2, title: "B2"), dailyToggled: false,
+                            at: now, calendar: cal)
+        XCTAssertEqual(board.todo(b)?.title, "B2")
+        XCTAssertEqual(board.todo(b)?.position, "V")
+    }
+
+    func testFinishEditingAfterSwitchingDailyPlaces() {
+        var board = board()
+        if let index = board.todos.firstIndex(where: { $0.id == c }) { board.todos[index].importance = 3 }
+        XCTAssertEqual(board.todo(c)?.position, "k")
+        board.finishEditing(c, opened: levels(3), left: levels(3), dailyToggled: true, at: now, calendar: cal)
+        XCTAssertEqual(order(board), [c, a, b])
+    }
+
+    func testFinishEditingOnADeletedTodoKeepsItDeleted() {
+        var board = board()
+        let deleted = at("2026-12-11 09:00")
+        if let index = board.todos.firstIndex(where: { $0.id == b }) { board.todos[index].deletedAt = deleted }
+        board.finishEditing(b, opened: levels(2), left: levels(3), dailyToggled: false, at: now, calendar: cal)
+        XCTAssertEqual(board.todo(b)?.importance, 3)
+        XCTAssertEqual(board.todo(b)?.deletedAt, deleted)
+        XCTAssertEqual(board.todo(b)?.position, "V")
+        XCTAssertFalse(board.order(at: now, calendar: cal).contains { $0.id == b })
+    }
 }
