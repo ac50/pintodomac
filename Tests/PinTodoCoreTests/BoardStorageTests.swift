@@ -133,6 +133,31 @@ final class BoardStorageTests: XCTestCase {
         XCTAssertEqual(files().filter { $0.hasPrefix("results-2026.corrupt-") }.count, 1)
     }
 
+    // The app may quit before anything else is saved; the next load no longer sees the moved-aside file.
+    func testStartingOverIsKeptForTheNextLoad() throws {
+        try storage.save(makeBoard(), over: nil)
+        try write("not json", to: "results-2026.json")
+        _ = storage.loadBoard()
+        let state = try readJSON("state.json")
+        XCTAssertEqual(state["lastSeq"] as? Int, 0)
+        XCTAssertTrue(state["epoch"] is NSNull)
+
+        let board = storage.loadBoard()
+        XCTAssertEqual(board.state.lastSeq, 0)
+        XCTAssertNil(board.state.epoch)
+        XCTAssertEqual(board.state.deviceId, "D1")
+        XCTAssertEqual(board.state.lastClosedDay, "2025-12-31")
+        XCTAssertEqual(board.results.count, 1)
+    }
+
+    func testLoadLeavesStateFileAloneWhenNothingStartsOver() throws {
+        try storage.save(makeBoard(), over: nil)
+        let text = "{\"deviceId\":\"D1\",\"epoch\":\"e1\",\"lastSeq\":12,\"clock\":0,\"lastClosedDay\":null}"
+        try write(text, to: "state.json")
+        XCTAssertEqual(storage.loadBoard().state.lastSeq, 12)
+        XCTAssertEqual(try readText("state.json"), text)
+    }
+
     func testClockIsRaisedToTheLargestStamp() throws {
         var board = makeBoard()
         board.state.clock = 5

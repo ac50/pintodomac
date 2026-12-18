@@ -19,10 +19,12 @@ extension Storage {
 
     /// Reads todos.json, every results-<year>.json (years ascending) and state.json. Never fails. A data file
     /// that is missing, unreadable or not version 2 starts its part empty and resets lastSeq to 0 and epoch
-    /// to nil. The clock is raised to the largest stamp in the records.
+    /// to nil; state.json is rewritten at once when that changed them. The clock is raised to the largest
+    /// stamp in the records.
     public func loadBoard() -> Board {
         var board = Board()
         board.state = readDeviceState()
+        let stateOnDisk = board.state
         var startOver = false
 
         switch readRecords(todosV2File, key: "todos", movingV1To: "todos.v1.json", corruptPrefix: "todos") {
@@ -58,6 +60,11 @@ extension Storage {
         for todo in board.todos { clock = max(clock, todo.stamps.values.max() ?? 0) }
         for result in board.results { clock = max(clock, result.stamps.values.max() ?? 0) }
         board.state.clock = clock
+        // The moved-aside file is simply absent on the next load, which would then not start over again and
+        // never fetch those records back (5.10); so the reset is kept now, not at the next state change.
+        if startOver && (stateOnDisk.lastSeq != 0 || stateOnDisk.epoch != nil) {
+            try? writeState(board.state)
+        }
         return board
     }
 
@@ -76,11 +83,7 @@ extension Storage {
                           to: directory.appendingPathComponent("results-\(year).json"))
         }
         if old?.state != board.state {
-            let state = board.state
-            try writeJSON(["deviceId": orNull(state.deviceId), "epoch": orNull(state.epoch),
-                           "lastSeq": state.lastSeq, "clock": state.clock,
-                           "lastClosedDay": orNull(state.lastClosedDay)] as [String: Any],
-                          to: deviceStateFile)
+            try writeState(board.state)
         }
     }
 
@@ -114,6 +117,13 @@ extension Storage {
             return .moved
         }
         return .records(records)
+    }
+
+    private func writeState(_ state: DeviceState) throws {
+        try writeJSON(["deviceId": orNull(state.deviceId), "epoch": orNull(state.epoch),
+                       "lastSeq": state.lastSeq, "clock": state.clock,
+                       "lastClosedDay": orNull(state.lastClosedDay)] as [String: Any],
+                      to: deviceStateFile)
     }
 
     private func readDeviceState() -> DeviceState {
