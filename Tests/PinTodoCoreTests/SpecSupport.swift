@@ -126,3 +126,46 @@ func specIds(_ value: Any?) throws -> [UUID] {
     guard let items = value as? [Any] else { throw SpecError(description: "ids are not an array: \(value)") }
     return try items.map { try specId($0) }
 }
+
+/// The board of an operation case (format doc section 3.6): todos, results, and clock as state.clock.
+func specBoard(_ c: SpecCase) throws -> Board {
+    guard let clock = (try c.value("clock") as? NSNumber)?.int64Value else {
+        throw SpecError(description: "clock is not a number")
+    }
+    return Board(todos: try specTodos(c.json["todos"]), results: try specResults(c.json["results"]),
+                 state: DeviceState(clock: clock))
+}
+
+/// Format doc section 1: exactly the records in expect.changedTodos / changedResults differ from `before`
+/// (or are new) and each equals its expected form; untouched ones are unchanged; expect.clock matches.
+func assertChanged(_ c: SpecCase, before: Board, after: Board) throws {
+    let expect = try c.value("expect") as? [String: Any] ?? [:]
+    let expectedTodos = try specTodos(expect["changedTodos"])
+    let expectedResults = try specResults(expect["changedResults"])
+
+    let oldTodos = Dictionary(before.todos.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    let changedTodos = after.todos.filter { oldTodos[$0.id] != $0 }
+    XCTAssertEqual(changedTodos.map(\.id.uuidString).sorted(), expectedTodos.map(\.id.uuidString).sorted(),
+                   "\(c.label): changed todos")
+    for expected in expectedTodos {
+        XCTAssertEqual(after.todo(expected.id), expected, "\(c.label): todo \(expected.id)")
+    }
+    XCTAssertEqual(after.todos.count, before.todos.count + changedTodos.filter { oldTodos[$0.id] == nil }.count,
+                   "\(c.label): no todo lost")
+
+    let oldResults = Dictionary(before.results.map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
+    let changedResults = after.results.filter { oldResults[$0.key] != $0 }
+    XCTAssertEqual(changedResults.map { "\($0.todoId.uuidString) \($0.day)" }.sorted(),
+                   expectedResults.map { "\($0.todoId.uuidString) \($0.day)" }.sorted(), "\(c.label): changed results")
+    for expected in expectedResults {
+        XCTAssertEqual(after.results.first { $0.key == expected.key }, expected,
+                       "\(c.label): result \(expected.todoId) \(expected.day)")
+    }
+    XCTAssertEqual(after.results.count, before.results.count + changedResults.filter { oldResults[$0.key] == nil }.count,
+                   "\(c.label): no result lost")
+
+    guard let clock = (expect["clock"] as? NSNumber)?.int64Value else {
+        throw SpecError(description: "expect.clock is not a number")
+    }
+    XCTAssertEqual(after.state.clock, clock, "\(c.label): clock")
+}

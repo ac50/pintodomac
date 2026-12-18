@@ -69,6 +69,24 @@ public struct Board: Equatable {
     }
 }
 
+extension Board {
+    /// max(now in whole milliseconds, clock + 1); the clock moves to it (5.5).
+    public mutating func nextStamp(at now: Date) -> Int64 {
+        let milliseconds = Int64((now.timeIntervalSince1970 * 1000).rounded())
+        let stamp = max(milliseconds, state.clock + 1)
+        state.clock = stamp
+        return stamp
+    }
+
+    /// Sets the stamp of one field, marks it pending and clears rejected (5.9 local change).
+    mutating func mark(_ field: TodoField, of id: UUID, stamp: Int64) {
+        guard let index = todos.firstIndex(where: { $0.id == id }) else { return }
+        todos[index].stamps[field] = stamp
+        todos[index].pending.insert(field)
+        todos[index].rejected = false
+    }
+}
+
 extension Todo {
     /// A daily is done when completedAt falls on today; a one-off whenever completedAt is set.
     public func isDone(at now: Date, calendar: Calendar) -> Bool {
