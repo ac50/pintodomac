@@ -34,12 +34,7 @@ public enum History {
         let due = todo.dueAt.map { Stamp.string($0, todo.isDaily ? "HH:mm" : "yyyy-MM-dd HH:mm", calendar) }
         let completed = todo.completedAt.map { Stamp.string($0, "yyyy-MM-dd HH:mm", calendar) }
         return [day, todo.title, todo.isDaily ? "每天" : "一次", due ?? "", completed ?? ""]
-            .map(escaped)
+            .map(CSV.field)
             .joined(separator: ",")
-    }
-
-    private static func escaped(_ field: String) -> String {
-        guard field.rangeOfCharacter(from: CharacterSet(charactersIn: ",\"\n\r")) != nil else { return field }
-        return "\"" + field.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 }
