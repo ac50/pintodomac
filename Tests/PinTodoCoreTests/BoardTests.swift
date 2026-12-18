@@ -174,4 +174,57 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(board.state.lastClosedDay, "2026-12-11")
         XCTAssertFalse(board.closeDays(at: moment, calendar: cal))
     }
+
+    // MARK: Alerts
+
+    private func alerts(_ todo: Todo, after last: String, upTo now: String) -> Bool {
+        return !Board(todos: [todo]).alerts(after: at(last), upTo: at(now), calendar: cal).isEmpty
+    }
+
+    func testAlertsWindowIsExclusiveAtLastInclusiveAtNow() {
+        let todo = Todo(title: "r", remindAt: at("2026-12-09 09:00"))
+        XCTAssertFalse(alerts(todo, after: "2026-12-09 08:58", upTo: "2026-12-09 08:59"))
+        XCTAssertTrue(alerts(todo, after: "2026-12-09 08:59", upTo: "2026-12-09 09:00"))
+        XCTAssertFalse(alerts(todo, after: "2026-12-09 09:00", upTo: "2026-12-09 09:01"))
+    }
+
+    func testAlertsOnDueTime() {
+        let todo = Todo(title: "d", dueAt: at("2026-12-09 18:00"))
+        XCTAssertTrue(alerts(todo, after: "2026-12-09 17:59", upTo: "2026-12-09 18:00"))
+    }
+
+    func testAlertsSkipDone() {
+        let todo = Todo(title: "d", dueAt: at("2026-12-09 18:00"), completedAt: at("2026-12-09 12:00"))
+        XCTAssertFalse(alerts(todo, after: "2026-12-09 17:59", upTo: "2026-12-09 18:00"))
+    }
+
+    func testAlertsDailyUseDayOfNow() {
+        let todo = Todo(title: "r", isDaily: true, remindAt: at("2026-12-01 09:00"))
+        XCTAssertTrue(alerts(todo, after: "2026-12-09 08:59", upTo: "2026-12-09 09:00"))
+    }
+
+    // MARK: Attention
+
+    private func attention(_ todos: [Todo]) -> TodoStatus {
+        return Board(todos: todos).attention(at: at("2026-12-09 10:00"), calendar: cal)
+    }
+
+    func testAttentionIsNormalWhenNothingIsDue() {
+        XCTAssertEqual(attention([]), .normal)
+        XCTAssertEqual(attention([Todo(title: "a"), Todo(title: "r", remindAt: at("2026-12-09 11:00"))]), .normal)
+    }
+
+    func testAttentionIsRemindingOnceAReminderHasPassed() {
+        XCTAssertEqual(attention([Todo(title: "a"), Todo(title: "r", remindAt: at("2026-12-09 09:00"))]), .reminding)
+    }
+
+    func testAttentionOverdueWinsOverReminding() {
+        XCTAssertEqual(attention([Todo(title: "r", remindAt: at("2026-12-09 09:00")),
+                                  Todo(title: "d", dueAt: at("2026-12-09 09:30"))]), .overdue)
+    }
+
+    func testAttentionIgnoresDoneTodos() {
+        XCTAssertEqual(attention([Todo(title: "d", dueAt: at("2026-12-09 09:30"),
+                                       completedAt: at("2026-12-09 09:40"))]), .normal)
+    }
 }

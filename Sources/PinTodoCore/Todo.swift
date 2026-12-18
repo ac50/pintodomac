@@ -1,7 +1,7 @@
 import Foundation
 
 /// The fields of a todo that carry a stamp (design 5.2); `id` and `createdAt` never change and have none.
-public enum TodoField: String, CaseIterable, Codable {
+public enum TodoField: String, CaseIterable {
     case title, isDaily, remindAt, dueAt, completedAt, urgency, importance, position, deletedAt
 
     /// Every field at stamp 0.
@@ -9,7 +9,7 @@ public enum TodoField: String, CaseIterable, Codable {
 }
 
 /// One thing to do. A daily todo uses only the time of day of `remindAt` and `dueAt`.
-public struct Todo: Codable, Identifiable, Equatable {
+public struct Todo: Identifiable, Equatable {
     public var id: UUID
     public var title: String
     public var isDaily: Bool
@@ -51,8 +51,6 @@ public struct Todo: Codable, Identifiable, Equatable {
         self.pending = pending
         self.rejected = rejected
     }
-
-    public var isDone: Bool { completedAt != nil }
 }
 
 public enum TodoStatus {
@@ -74,15 +72,5 @@ extension Todo {
         if let due = occurrence(of: dueAt, on: now, calendar: calendar), due <= now { return .overdue }
         if let remind = occurrence(of: remindAt, on: now, calendar: calendar), remind <= now { return .reminding }
         return .normal
-    }
-
-    /// Switching a daily todo to a one-off moves its times onto the day of `now`,
-    /// so they do not keep the stale date they were first set on.
-    public mutating func setDaily(_ daily: Bool, at now: Date, calendar: Calendar) {
-        if isDaily && !daily {
-            remindAt = occurrence(of: remindAt, on: now, calendar: calendar)
-            dueAt = occurrence(of: dueAt, on: now, calendar: calendar)
-        }
-        isDaily = daily
     }
 }
