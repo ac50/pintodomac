@@ -95,3 +95,19 @@ func specTime(_ value: Any) throws -> Date {
     }
     return time
 }
+
+/// The todos under a case key, each read by Core's strict reader; nil, a missing key or null is none.
+func specTodos(_ value: Any?) throws -> [Todo] {
+    return try specRecords(value).map { try Todo(wire: $0) }
+}
+
+/// The result rows under a case key, each read by Core's strict reader; nil, a missing key or null is none.
+func specResults(_ value: Any?) throws -> [DayResult] {
+    return try specRecords(value).map { try DayResult(wire: $0) }
+}
+
+private func specRecords(_ value: Any?) throws -> [Any] {
+    guard let value, !(value is NSNull) else { return [] }
+    guard let records = value as? [Any] else { throw SpecError(description: "records are not an array: \(value)") }
+    return records
+}

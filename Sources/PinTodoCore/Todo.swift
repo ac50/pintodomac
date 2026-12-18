@@ -1,5 +1,13 @@
 import Foundation
 
+/// The fields of a todo that carry a stamp (design 5.2); `id` and `createdAt` never change and have none.
+public enum TodoField: String, CaseIterable, Codable {
+    case title, isDaily, remindAt, dueAt, completedAt, urgency, importance, position, deletedAt
+
+    /// Every field at stamp 0.
+    public static let zeroStamps: [TodoField: Int64] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, Int64(0)) })
+}
+
 /// One thing to do. A daily todo uses only the time of day of `remindAt` and `dueAt`.
 public struct Todo: Codable, Identifiable, Equatable {
     public var id: UUID
@@ -8,15 +16,40 @@ public struct Todo: Codable, Identifiable, Equatable {
     public var remindAt: Date?
     public var dueAt: Date?
     public var completedAt: Date?
+    public var createdAt: Date
+    /// 1 low, 2 medium, 3 high.
+    public var urgency: Int
+    public var importance: Int
+    /// The manual order key (Position).
+    public var position: String
+    /// A deleted todo keeps all its content and is no longer shown.
+    public var deletedAt: Date?
+    /// When each field last changed, in milliseconds (design 5.5); always has all nine keys.
+    public var stamps: [TodoField: Int64]
+    /// The fields changed here that the server has not taken yet.
+    public var pending: Set<TodoField>
+    /// The server turned this record down; it is not sent again until it changes here (design 5.9).
+    public var rejected: Bool
 
     public init(id: UUID = UUID(), title: String, isDaily: Bool = false,
-                remindAt: Date? = nil, dueAt: Date? = nil, completedAt: Date? = nil) {
+                remindAt: Date? = nil, dueAt: Date? = nil, completedAt: Date? = nil,
+                createdAt: Date = Date(timeIntervalSince1970: 0), urgency: Int = 2, importance: Int = 2,
+                position: String = "V", deletedAt: Date? = nil,
+                stamps: [TodoField: Int64] = TodoField.zeroStamps, pending: Set<TodoField> = [], rejected: Bool = false) {
         self.id = id
         self.title = title
         self.isDaily = isDaily
         self.remindAt = remindAt
         self.dueAt = dueAt
         self.completedAt = completedAt
+        self.createdAt = createdAt
+        self.urgency = urgency
+        self.importance = importance
+        self.position = position
+        self.deletedAt = deletedAt
+        self.stamps = stamps
+        self.pending = pending
+        self.rejected = rejected
     }
 
     public var isDone: Bool { completedAt != nil }
