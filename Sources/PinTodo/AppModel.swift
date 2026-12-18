@@ -91,8 +91,6 @@ final class AppModel: ObservableObject {
         // The other times a check runs (5.7); the minute timer covers midnight. Not all of these say which
         // thread they are posted on, so they are handed to the main queue, where all the state lives.
         let triggers: [(NotificationCenter, Notification.Name)] = [
-            (NSWorkspace.shared.notificationCenter, NSWorkspace.didWakeNotification),
-            (NSWorkspace.shared.notificationCenter, NSWorkspace.screensDidWakeNotification),
             (NotificationCenter.default, Notification.Name.NSSystemClockDidChange),
             (NotificationCenter.default, Notification.Name.NSSystemTimeZoneDidChange),
             (NotificationCenter.default, NSApplication.didBecomeActiveNotification),
@@ -101,6 +99,17 @@ final class AppModel: ObservableObject {
             center.publisher(for: name)
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] _ in self?.check() }
+                .store(in: &subscriptions)
+        }
+        // Waking (the Mac or only its screen) checks too. The engine hears of it first, in the same handler,
+        // so the check finds the stream closed and syncs before it closes days (5.7).
+        for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification] {
+            NSWorkspace.shared.notificationCenter.publisher(for: name)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in
+                    self?.engine.woke()
+                    self?.check()
+                }
                 .store(in: &subscriptions)
         }
         // Quitting ends every open popover's session (5.6). Delivered at once: the app is about to exit.

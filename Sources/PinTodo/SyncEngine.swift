@@ -22,6 +22,8 @@ final class SyncEngine: NSObject, URLSessionDataDelegate {
     /// The event stream's request timeout, longer than SyncTiming.liveness: only the watchdog decides it is gone.
     private static let streamTimeout: TimeInterval = 120
     private static let watchdogInterval: TimeInterval = 5
+    /// A second wake notice within this many seconds of the first belongs to the same wake.
+    private static let wakeMerge: TimeInterval = 1
 
     private weak var model: AppModel?
     private var settings = SyncSettings(enabled: false, server: "", token: "")
@@ -54,6 +56,11 @@ final class SyncEngine: NSObject, URLSessionDataDelegate {
     private var watchdog: Timer? { willSet { watchdog?.invalidate() } }
     private var reconnectTimer: Timer? { willSet { reconnectTimer?.invalidate() } }
 
+    // Sleep
+    /// When woke() last reconnected, in system uptime. Cleared on going to sleep, since uptime stands still
+    /// during sleep and a wake after it must always reconnect.
+    private var lastWake: TimeInterval?
+
     // The network
     private var monitor: NWPathMonitor?
     /// Whether the last path seen was usable; nil until the monitor first reports.
@@ -67,19 +74,12 @@ final class SyncEngine: NSObject, URLSessionDataDelegate {
     init(model: AppModel) {
         self.model = model
         super.init()
-        // Handed to the main queue like AppModel's checks, and subscribed before them (AppModel makes the
-        // engine first), so on waking the stream already counts as closed when the check asks.
-        let center = NSWorkspace.shared.notificationCenter
-        center.publisher(for: NSWorkspace.willSleepNotification)
+        // Handed to the main queue, where all the state lives. Waking has no subscription here: AppModel
+        // calls woke() before its own check, so the order of the two does not rest on NotificationCenter.
+        NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.willSleepNotification)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.closeStream() }
+            .sink { [weak self] _ in self?.willSleep() }
             .store(in: &subscriptions)
-        for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification] {
-            center.publisher(for: name)
-                .receive(on: DispatchQueue.main)
-                .sink { [weak self] _ in self?.woke() }
-                .store(in: &subscriptions)
-        }
     }
 
     private var isActive: Bool { settings.enabled && settings.addressIsValid }
@@ -323,9 +323,22 @@ final class SyncEngine: NSObject, URLSessionDataDelegate {
 
     // MARK: Sleep and the network
 
+    /// The Mac is going to sleep: a check still waiting goes on now, before sleep, so the check on waking
+    /// starts its own wait and syncs first (5.7).
+    private func willSleep() {
+        lastWake = nil
+        releaseGate()
+        closeStream()
+    }
+
     /// The Mac or its screen woke: the stream counts as gone; reconnect at once, with no pause (5.9).
-    /// The check that waking runs syncs first.
-    private func woke() {
+    /// AppModel calls this on didWake and screensDidWake, before its check, so the check finds the stream
+    /// closed and syncs first (5.7).
+    func woke() {
+        let now = ProcessInfo.processInfo.systemUptime
+        // A system wake sends both notices: the second, this soon after, finds a stream that is new already.
+        if let lastWake, now - lastWake < SyncEngine.wakeMerge { return }
+        lastWake = now
         syncBackoff.reset()
         streamBackoff.reset()
         closeStream()
