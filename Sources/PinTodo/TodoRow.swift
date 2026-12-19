@@ -38,6 +38,18 @@ struct TodoRow: View {
         .popover(isPresented: $showsSettings) {
             TodoSettings(model: model, id: todo.id)
         }
+        .onChange(of: model.settingsRequest) { openIfRequested() }
+        .onAppear { openIfRequested() }
+    }
+
+    /// Opens the settings when this row was asked to, on the next turn so a scroll to it finishes first.
+    private func openIfRequested() {
+        guard model.settingsRequest == todo.id else { return }
+        DispatchQueue.main.async {
+            guard model.settingsRequest == todo.id else { return }
+            showsSettings = true
+            model.settingsRequest = nil
+        }
     }
 
     private var isDone: Bool { todo.isDone(at: model.now, calendar: model.calendar) }

@@ -13,6 +13,7 @@ struct PinTodoApp: App {
             Toggle("显示面板", isOn: $model.panelVisible)
             Toggle("置顶", isOn: $model.pinned)
             Toggle("贴边收起", isOn: $model.edgeDocked)
+            Toggle("添加后打开设置", isOn: $model.openSettingsAfterAdd)
             Toggle("开机自启", isOn: launchAtLogin)
             Divider()
             Button("同步…") { delegate.showSync() }

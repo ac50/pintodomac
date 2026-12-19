@@ -25,6 +25,14 @@ final class AppModel: ObservableObject {
     @Published var edgeDocked: Bool {
         didSet { UserDefaults.standard.set(edgeDocked, forKey: "edgeDocked") }
     }
+    /// Whether adding a todo opens its settings (menu: 添加后打开设置).
+    @Published var openSettingsAfterAdd: Bool {
+        didSet { UserDefaults.standard.set(openSettingsAfterAdd, forKey: "openSettingsAfterAdd") }
+    }
+    /// The todo whose row should open its settings now; the row clears it once the popover is up.
+    @Published var settingsRequest: UUID?
+    /// Bumped when a popover that was opened by settingsRequest ends; the add field takes focus.
+    @Published private(set) var addFieldFocusTick = 0
     /// True while the panel is drawn as its edge strip. The panel sets it; views only read it.
     @Published var collapsed = false
     /// The sync server, its token and the switch (5.11). A new address or token starts over (5.9 重新开始):
@@ -58,6 +66,8 @@ final class AppModel: ObservableObject {
     private var saved: Board
     /// The open 设置… popovers by todo. Not published: dragging a date would redraw the whole list.
     private var sessions: [UUID: EditSession] = [:]
+    /// The todo whose settings were opened by adding it, until that popover ends.
+    private var autoOpened: UUID?
     private var subscriptions: Set<AnyCancellable> = []
     private lazy var engine = SyncEngine(model: self)
     /// A check is waiting for its sync (5.7 step 1); checks asked for meanwhile are that check.
@@ -71,6 +81,8 @@ final class AppModel: ObservableObject {
         self.storage = storage
         _pinned = Published(initialValue: UserDefaults.standard.object(forKey: "pinned") as? Bool ?? true)
         _edgeDocked = Published(initialValue: UserDefaults.standard.object(forKey: "edgeDocked") as? Bool ?? false)
+        _openSettingsAfterAdd = Published(
+            initialValue: UserDefaults.standard.object(forKey: "openSettingsAfterAdd") as? Bool ?? true)
         _syncSettings = Published(initialValue: SyncSettings(
             enabled: UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? false,
             server: UserDefaults.standard.string(forKey: "syncServer") ?? "",
@@ -173,8 +185,18 @@ final class AppModel: ObservableObject {
 
     // MARK: Local operations
 
-    func add(_ title: String) {
-        change { $0.add(UUID(), title: title, at: $1, calendar: calendar) }
+    /// Adds a todo; returns its id, or nil when nothing was added (blank title).
+    /// When openSettingsAfterAdd is on, also sets settingsRequest to the new id.
+    @discardableResult
+    func add(_ title: String) -> UUID? {
+        let id = UUID()
+        change { $0.add(id, title: title, at: $1, calendar: calendar) }
+        guard board.todo(id) != nil else { return nil }
+        if openSettingsAfterAdd {
+            autoOpened = id
+            settingsRequest = id
+        }
+        return id
     }
 
     func toggle(_ id: UUID) {
@@ -231,6 +253,11 @@ final class AppModel: ObservableObject {
 
     /// Board.finishEditing with the session's values, then forgets the session. No session: nothing.
     func endEditing(_ id: UUID) {
+        // Even when the session is already gone, the focus goes back to the add field.
+        if id == autoOpened {
+            autoOpened = nil
+            addFieldFocusTick += 1
+        }
         guard let session = sessions.removeValue(forKey: id) else { return }
         change {
             $0.finishEditing(id, opened: session.opened, left: session.left, dailyToggled: session.dailyToggled,
