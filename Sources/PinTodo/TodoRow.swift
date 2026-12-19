@@ -181,16 +181,10 @@ private struct TimeField: View {
                     Text("日期").padding(.leading, 12)
                     Button(Stamp.string(value, "M月d日", calendar)) { showsCalendar = true }
                         .popover(isPresented: $showsCalendar) {
-                            DatePicker("", selection: Binding(
-                                get: { value },
-                                set: {
-                                    time = TimeChoices.setting(day: $0, of: value, calendar: calendar)
-                                    showsCalendar = false
-                                }
-                            ), displayedComponents: .date)
-                            .datePickerStyle(.graphical)
-                            .labelsHidden()
-                            .padding()
+                            DayCalendar(value: value, calendar: calendar) { day in
+                                time = TimeChoices.setting(day: day, of: value, calendar: calendar)
+                                showsCalendar = false
+                            }
                         }
                 }
             }
@@ -218,5 +212,34 @@ private struct TimeField: View {
                 }
             }
         }
+    }
+}
+
+/// The calendar for the day of a time. Turning its page to another month changes nothing outside it;
+/// a click on a day is passed to `pick` (`TimeChoices.CalendarPage`).
+private struct DayCalendar: View {
+    let value: Date
+    let calendar: Calendar
+    let pick: (Date) -> Void
+    /// The page the user turned to; nil while the calendar shows `value`.
+    @State private var turned: TimeChoices.CalendarPage? = nil
+
+    var body: some View {
+        DatePicker("", selection: Binding(
+            get: { (turned ?? TimeChoices.CalendarPage(showing: value)).shown },
+            set: { date in
+                var page = turned ?? TimeChoices.CalendarPage(showing: value)
+                if let day = page.select(date, calendar: calendar) {
+                    pick(day)
+                } else {
+                    turned = page
+                }
+            }
+        ), displayedComponents: .date)
+        .datePickerStyle(.graphical)
+        .labelsHidden()
+        .padding()
+        // Each opening starts on the page of `value`.
+        .onAppear { turned = nil }
     }
 }

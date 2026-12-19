@@ -55,4 +55,31 @@ public enum TimeChoices {
         let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
         return calendar.date(from: parts) ?? date
     }
+
+    /// The page of the day calendar: the date it shows and has selected.
+    ///
+    /// The Mac's graphical date picker has no month of its own to show. Its arrows move its date to the same day
+    /// of the next or previous month (to that month's last day when it is shorter). Such a change only turns the
+    /// page; any other change is a day the user picked.
+    public struct CalendarPage: Equatable {
+        public private(set) var shown: Date
+
+        public init(showing date: Date) {
+            shown = date
+        }
+
+        /// Takes the picker's new date: returns it when it is a picked day, nil when the page only turned.
+        /// The page shows `date` afterwards either way.
+        public mutating func select(_ date: Date, calendar: Calendar) -> Date? {
+            let turned = Self.isTurn(from: shown, to: date, calendar: calendar)
+            shown = date
+            return turned ? nil : date
+        }
+
+        private static func isTurn(from old: Date, to new: Date, calendar: Calendar) -> Bool {
+            guard !calendar.isDate(new, equalTo: old, toGranularity: .month),
+                  let length = calendar.range(of: .day, in: .month, for: new)?.count else { return false }
+            return calendar.component(.day, from: new) == min(calendar.component(.day, from: old), length)
+        }
+    }
 }
