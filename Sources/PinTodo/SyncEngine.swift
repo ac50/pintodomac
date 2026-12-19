@@ -247,6 +247,8 @@ final class SyncEngine: NSObject, URLSessionDataDelegate {
         reconnectTimer = nil
         var request = URLRequest(url: url)
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        // A proxy that compresses the stream would buffer pings and events.
+        request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         request.setValue("Bearer \(settings.token)", forHTTPHeaderField: "Authorization")
         request.timeoutInterval = SyncEngine.streamTimeout
         let task = eventSession.dataTask(with: request)
