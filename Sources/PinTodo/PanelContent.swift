@@ -31,7 +31,7 @@ struct PanelContent: View {
 
     /// Grey while nothing needs attention, otherwise the colour of the most urgent todo.
     private var stripColor: Color {
-        let attention = model.list.attention(at: model.now, calendar: model.calendar)
+        let attention = model.board.attention(at: model.now, calendar: model.calendar)
         return attention == .normal ? .gray : attention.color
     }
 }

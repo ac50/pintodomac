@@ -9,13 +9,16 @@ struct TodoListView: View {
     var body: some View {
         VStack(spacing: 0) {
             List {
-                ForEach(model.list.undone) { todo in
+                ForEach(model.undone) { todo in
                     TodoRow(todo: todo, model: model)
                 }
                 .onMove { source, destination in
-                    model.change { $0.moveUndone(from: source, to: destination) }
+                    let undone = model.undone
+                    if let index = source.first, undone.indices.contains(index) {
+                        model.moveUndone(undone[index].id, to: destination)
+                    }
                 }
-                ForEach(model.list.done) { todo in
+                ForEach(model.done) { todo in
                     TodoRow(todo: todo, model: model)
                 }
             }
@@ -26,7 +29,7 @@ struct TodoListView: View {
                 .textFieldStyle(.plain)
                 .padding(10)
                 .onSubmit {
-                    model.change { $0.add(draft) }
+                    model.add(draft)
                     draft = ""
                 }
         }
