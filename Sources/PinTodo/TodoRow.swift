@@ -98,20 +98,35 @@ private struct TodoSettings: View {
     @State private var session: EditSession? = nil
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
             if let shown = session, let todo = model.board.todo(id) {
-                Toggle("每天必做", isOn: Binding(
-                    get: { todo.isDaily },
-                    set: { session = model.setDaily(id, $0) }
-                ))
-                TimeField(title: "提醒时间", time: left(\.remindAt, shown), showsDate: !todo.isDaily)
-                TimeField(title: "最晚完成", time: left(\.dueAt, shown), showsDate: !todo.isDaily)
-                Picker("紧急", selection: left(\.urgency, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
-                    .pickerStyle(.segmented)
-                Picker("重要", selection: left(\.importance, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
-                    .pickerStyle(.segmented)
+                GridRow {
+                    Text("每天必做")
+                    Toggle("每天必做", isOn: Binding(
+                        get: { todo.isDaily },
+                        set: { session = model.setDaily(id, $0) }
+                    ))
+                    .labelsHidden()
+                }
+                TimeField(title: "提醒时间", time: left(\.remindAt, shown), showsDate: !todo.isDaily,
+                          calendar: model.calendar)
+                TimeField(title: "最晚完成", time: left(\.dueAt, shown), showsDate: !todo.isDaily,
+                          calendar: model.calendar)
+                GridRow {
+                    Text("紧急")
+                    Picker("紧急", selection: left(\.urgency, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                }
+                GridRow {
+                    Text("重要")
+                    Picker("重要", selection: left(\.importance, shown)) { Text("低").tag(1); Text("中").tag(2); Text("高").tag(3) }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                }
             }
         }
+        .frame(width: 300)
         .padding()
         .onAppear { session = model.beginEditing(id) }
         .onChange(of: session) { _, edited in
@@ -130,23 +145,65 @@ private struct TodoSettings: View {
     }
 }
 
-/// A tick that turns a time on or off, and a picker for it while it is on.
+/// Rows of the settings grid: a switch for a time, and while it is on a day (when `showsDate`)
+/// and an hour and minute to pick.
 private struct TimeField: View {
     let title: String
     @Binding var time: Date?
     let showsDate: Bool
+    let calendar: Calendar
+    @State private var showsCalendar = false
 
     var body: some View {
-        HStack {
+        GridRow {
+            Text(title)
             Toggle(title, isOn: Binding(
                 get: { time != nil },
-                set: { time = $0 ? Date().addingTimeInterval(3600) : nil }
+                set: { time = $0 ? TimeChoices.defaultTime(after: Date(), calendar: calendar) : nil }
             ))
-            Spacer()
-            if let value = time {
-                DatePicker("", selection: Binding(get: { value }, set: { time = $0 }),
-                           displayedComponents: showsDate ? [.date, .hourAndMinute] : [.hourAndMinute])
+            .labelsHidden()
+        }
+        if let value = time {
+            if showsDate {
+                GridRow {
+                    Text("日期").padding(.leading, 12)
+                    Button(Stamp.string(value, "M月d日", calendar)) { showsCalendar = true }
+                        .popover(isPresented: $showsCalendar) {
+                            DatePicker("", selection: Binding(
+                                get: { value },
+                                set: {
+                                    time = TimeChoices.setting(day: $0, of: value, calendar: calendar)
+                                    showsCalendar = false
+                                }
+                            ), displayedComponents: .date)
+                            .datePickerStyle(.graphical)
+                            .labelsHidden()
+                            .padding()
+                        }
+                }
+            }
+            GridRow {
+                Text("时间").padding(.leading, 12)
+                HStack(spacing: 4) {
+                    Picker("", selection: Binding(
+                        get: { calendar.component(.hour, from: value) },
+                        set: { time = TimeChoices.setting(hour: $0, of: value, calendar: calendar) }
+                    )) {
+                        ForEach(TimeChoices.hours, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                    }
+                    .pickerStyle(.menu)
                     .labelsHidden()
+                    Text(":")
+                    Picker("", selection: Binding(
+                        get: { calendar.component(.minute, from: value) },
+                        set: { time = TimeChoices.setting(minute: $0, of: value, calendar: calendar) }
+                    )) {
+                        ForEach(TimeChoices.minutes(including: calendar.component(.minute, from: value)),
+                                id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                }
             }
         }
     }
