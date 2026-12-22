@@ -230,8 +230,10 @@ final class TodoPanel: NSPanel {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.recover("\(event)+2s") }
     }
 
-    /// Puts the panel on a screen that is still there and, while 显示面板 is on, back on screen:
-    /// the system takes the window down when its screen goes away, and moving it does not bring it back.
+    /// Puts the panel on a screen that is still there and, while 显示面板 is on, back on screen.
+    /// After a long sleep the strip has gone missing, and switching 显示面板 off and on, which does not
+    /// move it, brought it back. Whether the system took the window down or only stopped drawing it is
+    /// not known, so the collapsed strip goes through the same steps here.
     private func recover(_ reason: String) {
         record("recover-before", reason: reason)
         if docked && model.collapsed {
@@ -252,6 +254,10 @@ final class TodoPanel: NSPanel {
             }
         }
         if model.panelVisible {
+            // The same as switching 显示面板 off and on, which brought the strip back: AppKit may still
+            // count it as visible, and then ordering it to the front alone changes nothing. collapse()
+            // uses the same pair. Not while the panel has the keyboard, which orderOut would take away.
+            if docked && model.collapsed && !isKeyWindow { orderOut(nil) }
             orderFrontRegardless()
             contentView?.needsDisplay = true
             displayIfNeeded()
