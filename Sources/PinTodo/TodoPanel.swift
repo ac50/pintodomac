@@ -237,8 +237,13 @@ final class TodoPanel: NSPanel {
         if docked && model.collapsed {
             refit()
         } else if docked {
-            // The open panel collapses to a strip on the edge of a screen that is still there.
-            collapse(animated: false)
+            // The open panel stays open: whatever holds it open (typing, a menu, an alert) still does,
+            // and the watch timer collapses it as usual. With less than 40×40 of it on any screen, it moves,
+            // still open, to the edge of its home screen. No save: while docked, only collapsing saves the frame.
+            if ScreenFit.undocked(frame, among: NSScreen.screens.map(\.visibleFrame)) != frame,
+               let area = home?.visibleFrame {
+                setFrame(EdgeDock(panel: frame, in: area).panel, display: true)
+            }
         } else {
             let fitted = ScreenFit.undocked(frame, among: NSScreen.screens.map(\.visibleFrame))
             if fitted != frame {
