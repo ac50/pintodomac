@@ -14,6 +14,8 @@ final class TodoPanel: NSPanel {
     private let model: AppModel
     /// The material behind the list. Its mask gives the window its shape and its shadow.
     private let background: NSVisualEffectView
+    /// What the window went through, for when it goes missing.
+    private let log: PanelLog
     private var subscriptions: Set<AnyCancellable> = []
 
     /// Whether edge docking is on. The panel keeps its own copy, because a `@Published`
@@ -31,6 +33,7 @@ final class TodoPanel: NSPanel {
         let frame = NSRect(x: 0, y: 0, width: 260, height: 320)
         self.model = model
         background = NSVisualEffectView(frame: frame)
+        log = PanelLog(directory: model.storage.directory)
         // Non-activating, so typing in the panel does not pull the user out of the app they are in.
         super.init(contentRect: frame,
                    styleMask: [.resizable, .nonactivatingPanel],
@@ -86,8 +89,23 @@ final class TodoPanel: NSPanel {
                 .store(in: &subscriptions)
         }
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
-            .sink { [weak self] _ in self?.refit() }
+            .sink { [weak self] _ in self?.recover("screens-changed") }
             .store(in: &subscriptions)
+        // Not said to be posted on the main thread, so handed to it, as AppModel does.
+        let wakes = [
+            (NSWorkspace.didWakeNotification, "wake"),
+            (NSWorkspace.screensDidWakeNotification, "screens-wake"),
+        ]
+        for (name, event) in wakes {
+            NSWorkspace.shared.notificationCenter.publisher(for: name)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in self?.woke(event) }
+                .store(in: &subscriptions)
+        }
+        NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification, object: self)
+            .sink { [weak self] _ in self?.record("occlusion") }
+            .store(in: &subscriptions)
+        record("launch")
     }
 
     /// A window without a title bar refuses the keyboard unless this says otherwise.
@@ -117,6 +135,8 @@ final class TodoPanel: NSPanel {
         } else {
             orderOut(nil)
         }
+        // model.panelVisible still holds its old value here.
+        record(visible ? "show" : "hide")
     }
 
     /// A reminder or a deadline came due. Showing comes first: a hidden docked panel
@@ -200,6 +220,40 @@ final class TodoPanel: NSPanel {
         return !editor.string.isEmpty || editor.hasMarkedText()
     }
 
+    // MARK: Screens
+
+    /// The Mac or only its screens woke: recovers now, and again two seconds later, as the
+    /// screens may be reported late.
+    private func woke(_ event: String) {
+        record(event)
+        recover(event)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.recover("\(event)+2s") }
+    }
+
+    /// Puts the panel on a screen that is still there and, while 显示面板 is on, back on screen:
+    /// the system takes the window down when its screen goes away, and moving it does not bring it back.
+    private func recover(_ reason: String) {
+        record("recover-before", reason: reason)
+        if docked && model.collapsed {
+            refit()
+        } else if docked {
+            // The open panel collapses to a strip on the edge of a screen that is still there.
+            collapse(animated: false)
+        } else {
+            let fitted = ScreenFit.undocked(frame, among: NSScreen.screens.map(\.visibleFrame))
+            if fitted != frame {
+                setFrame(fitted, display: true)
+                saveFrame(usingName: Self.frameName)
+            }
+        }
+        if model.panelVisible {
+            orderFrontRegardless()
+            contentView?.needsDisplay = true
+            displayIfNeeded()
+        }
+        record("recover-after", reason: reason)
+    }
+
     /// The screens changed under the strip: puts it on an edge that is still there.
     private func refit() {
         guard docked, model.collapsed, let panel = dock?.panel,
@@ -209,14 +263,37 @@ final class TodoPanel: NSPanel {
         setFrame(moved.strip, display: true)
     }
 
-    /// The screen most of the panel is on, worked out from its frame: `screen` may be nil
-    /// while the window has not been shown yet or is hidden.
+    /// The screen most of the panel is on, worked out from its frame, or the first screen when it is
+    /// on none: `screen` may be nil while the window has not been shown yet or is hidden.
     private var home: NSScreen? {
-        func overlap(_ screen: NSScreen) -> CGFloat {
-            let shared = screen.frame.intersection(frame)
-            return shared.isNull ? 0 : shared.width * shared.height
-        }
-        return NSScreen.screens.max { overlap($0) < overlap($1) } ?? NSScreen.main
+        let screens = NSScreen.screens
+        guard let index = ScreenFit.home(of: frame, among: screens.map(\.frame)) else { return NSScreen.main }
+        return screens[index]
+    }
+
+    // MARK: Log
+
+    /// Writes one line to panel.log: `event`, the reason when there is one, then the window's state.
+    private func record(_ event: String, reason: String? = nil) {
+        let screens = NSScreen.screens.map { "\(Self.text($0.frame))/\(Self.text($0.visibleFrame))" }
+        var details = [
+            "screens=\(screens.isEmpty ? "none" : screens.joined(separator: ";"))",
+            "frame=\(Self.text(frame))",
+            "visible=\(isVisible)",
+            "occlusionVisible=\(occlusionState.contains(.visible))",
+            "onActiveSpace=\(isOnActiveSpace)",
+            "level=\(level.rawValue)",
+            "docked=\(docked)",
+            "collapsed=\(model.collapsed)",
+            "panelVisible=\(model.panelVisible)",
+        ]
+        if let reason { details.insert("reason=\(reason)", at: 0) }
+        log.write(event, details.joined(separator: " "))
+    }
+
+    /// A rectangle as "x,y,widthxheight", without spaces.
+    private static func text(_ rect: NSRect) -> String {
+        String(format: "%g,%g,%gx%g", rect.minX, rect.minY, rect.width, rect.height)
     }
 
     // MARK: Shape
