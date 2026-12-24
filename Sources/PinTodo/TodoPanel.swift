@@ -228,10 +228,18 @@ final class TodoPanel: NSPanel {
     private func endTyping() {
         if let editor = firstResponder as? NSTextView, editor.hasMarkedText() {
             // Letters still in the input method go in the way it commits them, so the field's binding hears of them.
+            let before = editor.string
             let range = editor.markedRange()
-            let typed = (editor.string as NSString).substring(with: range)
+            let typed = (before as NSString).substring(with: range)
             editor.inputContext?.discardMarkedText()
-            editor.insertText(typed, replacementRange: range)
+            // The input method may itself commit or remove its letters during that call, and then `range` is
+            // out of date: inserting there could double the letters, replace others, or reach past the end.
+            if editor.string == before {
+                editor.insertText(typed, replacementRange: range)
+            } else if editor.string == (before as NSString).replacingCharacters(in: range, with: "") {
+                editor.insertText(typed, replacementRange: NSRange(location: range.location, length: 0))
+            }
+            // Otherwise it has committed its own text through the field, and there is nothing to add.
         }
         if !makeFirstResponder(nil) { endEditing(for: nil) }
     }

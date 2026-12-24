@@ -36,6 +36,10 @@ struct TodoRow: View {
         }
         .popover(isPresented: $showsSettings) {
             TodoSettings(model: model, id: todo.id)
+                // A row scrolled out of sight may not say that its popover closed, and the settings would
+                // open by themselves when it scrolls back. On the content, as the row's own onDisappear
+                // could close a popover that is still showing.
+                .onDisappear { showsSettings = false }
         }
     }
 
