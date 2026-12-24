@@ -10,6 +10,8 @@ struct DonePage: View {
     @Binding var filter: String
     /// Set once more than the first `step` completions are shown.
     @State private var grown: Grown? = nil
+    /// The line whose settings are open, if any. By todo and day: a daily todo has a line for every day.
+    @State private var settingsFor: RecordKey? = nil
 
     /// How many completions are shown at first, and how many more each time.
     private static let step = 200
@@ -29,6 +31,11 @@ struct DonePage: View {
                     // A new question starts at the top. The limit is not part of it: showing more must not scroll.
                     .id(question)
             }
+        }
+        // A row that goes away may not say that its popover closed, and the settings
+        // would open by themselves when the line comes back.
+        .onChange(of: settingsLineIsGone(from: page.lines)) { _, gone in
+            if gone { settingsFor = nil }
         }
     }
 
@@ -125,7 +132,11 @@ struct DonePage: View {
                             .padding(.bottom, 2)
                             .accessibilityAddTraits(.isHeader)
                     case .row(let row):
-                        DoneRow(row: row) { model.untick(row.completion) }
+                        DoneRow(row: row, showsSettings: showsSettings(of: row.completion.id),
+                                untick: { model.untick(row.completion) },
+                                addAgain: { model.addAgain(row.completion) },
+                                delete: { model.delete(row.completion.todoId) },
+                                settings: { TodoSettings(model: model, id: row.completion.todoId) })
                     }
                 }
                 if page.total > limit {
@@ -146,6 +157,32 @@ struct DonePage: View {
             }
         }
     }
+
+    // MARK: Settings
+
+    /// Whether the settings of this line are the open ones. When they change from one line to another,
+    /// the first popover says late that it closed, and that must not close the second.
+    private func showsSettings(of key: RecordKey) -> Binding<Bool> {
+        Binding(
+            get: { settingsFor == key },
+            set: { shown in
+                if shown {
+                    settingsFor = key
+                } else if settingsFor == key {
+                    settingsFor = nil
+                }
+            }
+        )
+    }
+
+    /// Whether settings are open for a line that is not listed any more. Looks at the lines only while some are open.
+    private func settingsLineIsGone(from lines: [HistoryLine]) -> Bool {
+        guard let key = settingsFor else { return false }
+        return !lines.contains { line in
+            if case .row(let row) = line { return row.completion.id == key }
+            return false
+        }
+    }
 }
 
 /// What the page lists: another one starts at the top again, with the first completions only.
@@ -163,7 +200,14 @@ private struct Grown {
 /// One completion: circle, title, and when it was done. It gets all it shows as a value and does not observe the model.
 private struct DoneRow: View {
     let row: HistoryRow
+    /// Whether this row's settings are open. The page holds it, as only one row's can be.
+    @Binding var showsSettings: Bool
     let untick: () -> Void
+    let addAgain: () -> Void
+    /// Deletes the todo itself, not only this completion.
+    let delete: () -> Void
+    /// What the popover shows.
+    let settings: () -> TodoSettings
 
     var body: some View {
         HStack(spacing: 6) {
@@ -188,5 +232,19 @@ private struct DoneRow: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .help(row.details)
+        .contextMenu {
+            if row.live {
+                Button("设置…") { showsSettings = true }
+            }
+            Button("再加一条", action: addAgain)
+            if row.live {
+                Button(row.completion.isDaily ? "删除这条每天必做" : "删除这条事项", role: .destructive, action: delete)
+            }
+        }
+        .popover(isPresented: $showsSettings) {
+            settings()
+                // As in TodoRow: a row scrolled out of sight may not say that its popover closed.
+                .onDisappear { showsSettings = false }
+        }
     }
 }

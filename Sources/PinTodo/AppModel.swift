@@ -261,18 +261,25 @@ final class AppModel: ObservableObject {
 
     // MARK: Local operations
 
-    /// Adds a todo; returns its id, or nil when nothing was added (blank title).
+    /// Adds a one-off todo with these levels; returns its id, or nil when nothing was added (blank title).
     /// When openSettingsAfterAdd is on, also sets settingsRequest to the new id.
     @discardableResult
-    func add(_ title: String) -> UUID? {
+    func add(_ title: String, urgency: Int = 2, importance: Int = 2) -> UUID? {
         let id = UUID()
-        change { $0.add(id, title: title, at: $1, calendar: calendar) }
+        change { $0.add(id, title: title, urgency: urgency, importance: importance, at: $1, calendar: calendar) }
         guard board.todo(id) != nil else { return nil }
         if openSettingsAfterAdd {
             autoOpened = id
             settingsRequest = id
         }
         return id
+    }
+
+    /// 再加一条 (done-page design 5.8): the same title and levels again, on the 未完成 page.
+    func addAgain(_ completion: Completion) {
+        // The page first: changing it drops the settingsRequest that adding makes.
+        show(.undone)
+        add(completion.title, urgency: completion.urgency, importance: completion.importance)
     }
 
     func toggle(_ id: UUID) {
