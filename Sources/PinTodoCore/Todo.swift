@@ -53,6 +53,11 @@ public struct Todo: Identifiable, Equatable {
     }
 }
 
+extension Todo {
+    /// The words for the levels of `urgency` and `importance`, on the 已完成 page and in history.csv. (internal)
+    static let levelNames = [1: "低", 2: "中", 3: "高"]
+}
+
 public enum TodoStatus {
     case normal, reminding, overdue, done
 }

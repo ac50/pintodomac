@@ -244,7 +244,6 @@ private struct HistoryEntry {
 /// The words on the page's lines; one formatter serves them all.
 private struct HistoryText {
     private static let weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"]
-    private static let levels = [1: "低", 2: "中", 3: "高"]
 
     private let sort: HistorySort
     private let today: String
@@ -304,6 +303,6 @@ private struct HistoryText {
     }
 
     private func level(_ value: Int) -> String {
-        return Self.levels[value] ?? ""
+        return Todo.levelNames[value] ?? ""
     }
 }

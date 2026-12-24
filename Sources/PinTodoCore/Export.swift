@@ -31,7 +31,7 @@ extension Board {
             if a.title != b.title { return Array(a.title.utf8).lexicographicallyPrecedes(Array(b.title.utf8)) }
             return Position.idLess(a.todoId, b.todoId)
         }
-        let levels = [1: "低", 2: "中", 3: "高"]
+        let levels = Todo.levelNames
         let lines = rows.map { row -> String in
             let due = row.dueAt.map { Stamp.string($0, row.isDaily ? "HH:mm" : "yyyy-MM-dd HH:mm", calendar) }
             let completed = row.completedAt.map { Stamp.string($0, "yyyy-MM-dd HH:mm", calendar) }
