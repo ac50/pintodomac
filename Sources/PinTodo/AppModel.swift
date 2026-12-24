@@ -41,6 +41,10 @@ final class AppModel: ObservableObject {
     @Published var openSettingsAfterAdd: Bool {
         didSet { UserDefaults.standard.set(openSettingsAfterAdd, forKey: "openSettingsAfterAdd") }
     }
+    /// Minutes between two openings (menu: 定时展开); 0 is off.
+    @Published var timedOpen: Int {
+        didSet { UserDefaults.standard.set(timedOpen, forKey: "timedOpen") }
+    }
     /// The page shown. Only show(_:) changes it.
     @Published private(set) var page: PanelPage
     /// What the menus of the 已完成 page say.
@@ -86,6 +90,8 @@ final class AppModel: ObservableObject {
 
     /// Fires when a reminder or a deadline comes due.
     let alerts = PassthroughSubject<Void, Never>()
+    /// Fires when the panel should open on its own.
+    let timedOpens = PassthroughSubject<Void, Never>()
     /// Tells the panel to take the text being typed as it stands and give up the keyboard focus.
     /// The panel does it before send() returns.
     let typingEnds = PassthroughSubject<Void, Never>()
@@ -108,6 +114,10 @@ final class AppModel: ObservableObject {
     private let history = HistoryList()
     private var subscriptions: Set<AnyCancellable> = []
     private lazy var engine = SyncEngine(model: self)
+    /// Fires once, at the next whole minute; minutePassed() then sets the next one.
+    private var minuteTimer: Timer?
+    /// Remembers the minute the panel last opened in on its own.
+    private var timedOpening = TimedOpen()
     /// A check is waiting for its sync (5.7 step 1); checks asked for meanwhile are that check.
     private var checkWaiting = false
 
@@ -121,6 +131,9 @@ final class AppModel: ObservableObject {
         _edgeDocked = Published(initialValue: UserDefaults.standard.object(forKey: "edgeDocked") as? Bool ?? false)
         _openSettingsAfterAdd = Published(
             initialValue: UserDefaults.standard.object(forKey: "openSettingsAfterAdd") as? Bool ?? true)
+        // A number the menu does not offer counts as off.
+        let every = UserDefaults.standard.object(forKey: "timedOpen") as? Int ?? 0
+        _timedOpen = Published(initialValue: TimedOpen.choices.contains(every) ? every : 0)
         _page = Published(initialValue: (UserDefaults.standard.object(forKey: "panelPage") as? String)
             .flatMap(PanelPage.init(rawValue:)) ?? .undone)
         // What was never saved, or is not known, falls back to the query's own default.
@@ -143,24 +156,20 @@ final class AppModel: ObservableObject {
         engine.apply(syncSettings)
         refreshSyncStatus()
         check()
-        let nextMinute = calendar.nextDate(after: Date(), matching: DateComponents(second: 0),
-                                           matchingPolicy: .nextTime) ?? Date()
-        let timer = Timer(fire: nextMinute, interval: 60, repeats: true) { [weak self] _ in self?.check() }
-        RunLoop.main.add(timer, forMode: .common)
+        setMinuteTimer()
 
         // The other times a check runs (5.7); the minute timer covers midnight. Not all of these say which
         // thread they are posted on, so they are handed to the main queue, where all the state lives.
-        let triggers: [(NotificationCenter, Notification.Name)] = [
-            (NotificationCenter.default, Notification.Name.NSSystemClockDidChange),
-            (NotificationCenter.default, Notification.Name.NSSystemTimeZoneDidChange),
-            (NotificationCenter.default, NSApplication.didBecomeActiveNotification),
-        ]
-        for (center, name) in triggers {
-            center.publisher(for: name)
+        for name in [Notification.Name.NSSystemClockDidChange, Notification.Name.NSSystemTimeZoneDidChange] {
+            NotificationCenter.default.publisher(for: name)
                 .receive(on: DispatchQueue.main)
-                .sink { [weak self] _ in self?.check() }
+                .sink { [weak self] _ in self?.minutePassed() }
                 .store(in: &subscriptions)
         }
+        NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.check() }
+            .store(in: &subscriptions)
         // Waking (the Mac or only its screen) checks too. The engine hears of it first, in the same handler,
         // so the check finds the stream closed and syncs before it closes days (5.7).
         for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification] {
@@ -168,7 +177,7 @@ final class AppModel: ObservableObject {
                 .receive(on: DispatchQueue.main)
                 .sink { [weak self] _ in
                     self?.engine.woke()
-                    self?.check()
+                    self?.minutePassed()
                 }
                 .store(in: &subscriptions)
         }
@@ -405,6 +414,26 @@ final class AppModel: ObservableObject {
     }
 
     // MARK: Private
+
+    /// Runs at every whole minute, and when the timer may have lost it: on waking, and when the clock or
+    /// the time zone changes. Openings slept through are not made up for: only the present minute counts.
+    private func minutePassed() {
+        setMinuteTimer()
+        check()
+        // Not after the check, which may wait for a sync: the panel opens on time.
+        if timedOpening.isDue(every: timedOpen, at: Date(), calendar: calendar) { timedOpens.send() }
+    }
+
+    /// Sets the one minute timer for the next whole minute. A repeating one would stand still while the
+    /// Mac sleeps and stay off the minute from then on. In the common modes, so it also fires while a menu is open.
+    private func setMinuteTimer() {
+        minuteTimer?.invalidate()
+        let next = calendar.nextDate(after: Date(), matching: DateComponents(second: 0),
+                                     matchingPolicy: .nextTime) ?? Date() + 60
+        let timer = Timer(fire: next, interval: 0, repeats: false) { [weak self] _ in self?.minutePassed() }
+        RunLoop.main.add(timer, forMode: .common)
+        minuteTimer = timer
+    }
 
     /// 5.7 steps 2 to 4: closes finished days, raises reminders that came due since the last check, moves the clock.
     private func finishCheck() {

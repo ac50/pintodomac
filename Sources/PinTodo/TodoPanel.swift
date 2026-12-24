@@ -82,6 +82,9 @@ final class TodoPanel: NSPanel {
         model.alerts
             .sink { [weak self] in self?.alert() }
             .store(in: &subscriptions)
+        model.timedOpens
+            .sink { [weak self] in self?.openForAWhile() }
+            .store(in: &subscriptions)
         // Done at once, not on a later turn: the model saves the title as soon as send() returns.
         model.typingEnds
             .sink { [weak self] in self?.endTyping() }
@@ -144,9 +147,11 @@ final class TodoPanel: NSPanel {
         return content.hitTest(parent.convert(event.locationInWindow, from: nil)) is HandleView
     }
 
-    /// The pointer came onto the panel: a collapsed one opens.
+    /// The pointer came onto the panel: a collapsed one opens. An open one takes note at once: a menu opened
+    /// before the next look would stop the looks, and a panel that opened on its own would not know of the visit.
     override func mouseEntered(with event: NSEvent) {
-        if docked { open(armed: true) }
+        guard docked else { return }
+        if model.collapsed { open(armed: true) } else { look() }
     }
 
     // MARK: Showing
@@ -171,6 +176,18 @@ final class TodoPanel: NSPanel {
         // Already open: open() did nothing, so it waits for the pointer here too.
         if docked { stay = EdgeStay(armed: false) }
         NSSound(named: "Glass")?.play()
+    }
+
+    /// 定时展开: shows a collapsed panel for a while, without a sound and without taking the keyboard.
+    /// A panel that is open already only comes to the front; a hidden one stays hidden.
+    private func openForAWhile() {
+        guard model.panelVisible else { return }
+        orderFrontRegardless()
+        guard docked, model.collapsed else { return }
+        // Changing the page may save, and saving may raise an alert. That opens the panel until the pointer
+        // comes, and open() below then does nothing.
+        model.show(.undone)
+        open(armed: false, until: Date() + TimedOpen.stay)
     }
 
     // MARK: Docking
@@ -212,9 +229,10 @@ final class TodoPanel: NSPanel {
         }
     }
 
-    private func open(armed: Bool) {
+    /// Opens the collapsed panel; `armed` and `limit` are EdgeStay's. Does nothing when it is open.
+    private func open(armed: Bool, until limit: Date? = nil) {
         guard model.collapsed, let dock else { return }
-        stay = EdgeStay(armed: armed)
+        stay = EdgeStay(armed: armed, until: limit)
         model.collapsed = false
         maxSize = NSSize(width: CGFloat(Float.greatestFiniteMagnitude), height: CGFloat(Float.greatestFiniteMagnitude))
         minSize = NSSize(width: 200, height: 160)

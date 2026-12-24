@@ -14,6 +14,13 @@ struct PinTodoApp: App {
             Toggle("置顶", isOn: $model.pinned)
             Toggle("贴边收起", isOn: $model.edgeDocked)
             Toggle("添加后打开设置", isOn: $model.openSettingsAfterAdd)
+            // As a submenu, with the choice ticked.
+            Picker("定时展开", selection: $model.timedOpen) {
+                ForEach(TimedOpen.choices, id: \.self) { minutes in
+                    Text(TimedOpen.label(minutes)).tag(minutes)
+                }
+            }
+            .pickerStyle(.menu)
             Toggle("开机自启", isOn: launchAtLogin)
             Divider()
             Button("同步…") { delegate.showSync() }
