@@ -26,11 +26,13 @@ public struct EditorValues: Equatable {
 extension Board {
     /// A new todo from one operation (one stamp for every field), auto-placed (5.6).
     /// A title that is blank after trimming adds nothing.
-    public mutating func add(_ id: UUID, title: String, at now: Date, calendar: Calendar) {
+    public mutating func add(_ id: UUID, title: String, urgency: Int = 2, importance: Int = 2,
+                             at now: Date, calendar: Calendar) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, todo(id) == nil else { return }
         let stamp = nextStamp(at: now)
         let created = Todo(id: id, title: trimmed, createdAt: WireTime.second(now),
+                           urgency: urgency, importance: importance,
                            stamps: Dictionary(uniqueKeysWithValues: TodoField.allCases.map { ($0, stamp) }),
                            pending: Set(TodoField.allCases))
         let others = order(at: now, calendar: calendar)

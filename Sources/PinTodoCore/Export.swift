@@ -15,15 +15,12 @@ extension Board {
     /// The whole history.csv (5.12): a byte-order mark, the header, one line per exported row, each ending in "\n".
     public func historyCSV(at now: Date, calendar: Calendar) -> String {
         let today = Stamp.day(now, calendar)
-        let deletedOn = Dictionary(todos.compactMap { todo in
-            todo.deletedAt.map { (todo.id, Stamp.day($0, calendar)) }
-        }, uniquingKeysWith: { first, _ in first })
+        let deletions = Deletions(todos, calendar: calendar)
         let rows = results.filter { row in
             if row.completedAt != nil { return true }
             // Unfinished: only a daily's row counts, and not for a day still running or after its todo was deleted.
             if !row.isDaily || row.day >= today { return false }
-            if let deleted = deletedOn[row.todoId], row.day >= deleted { return false }
-            return true
+            return !deletions.covers(row.todoId, row.day)
         }.sorted { a, b in
             if a.day != b.day { return a.day < b.day }
             if a.completedAt != b.completedAt {

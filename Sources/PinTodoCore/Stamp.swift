@@ -3,12 +3,17 @@ import Foundation
 /// Date text shared by the data files, the wire format and the panel.
 public enum Stamp {
     public static func string(_ date: Date, _ format: String, _ calendar: Calendar) -> String {
+        formatter(format, calendar).string(from: date)
+    }
+
+    /// The formatter string(_:_:_:) uses, for callers that format many dates in one go. (internal)
+    static func formatter(_ format: String, _ calendar: Calendar) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = format
-        return formatter.string(from: date)
+        return formatter
     }
 
     public static func day(_ date: Date, _ calendar: Calendar) -> String {
