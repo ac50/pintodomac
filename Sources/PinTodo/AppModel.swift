@@ -55,6 +55,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var settingsRequest: UUID?
     /// Bumped when a popover that was opened by settingsRequest ends; the add field takes focus.
     @Published private(set) var addFieldFocusTick = 0
+    /// Bumped when the open settings were saved but the page stays: the list closes their popover.
+    @Published private(set) var settingsCloseTick = 0
     /// The title being edited in place, if any. Kept here because a row can go away at any moment.
     /// Views hear of an edit beginning or ending, not of every letter.
     private(set) var titleEdit: TitleEdit? {
@@ -212,8 +214,12 @@ final class AppModel: ObservableObject {
         // Before the sessions end, or the end of one would send the focus to an add field that is leaving.
         dropSettingsRequest()
         for id in Array(sessions.keys) { endEditing(id) }
-        // Saving found something due, and an alert wants the 未完成 page.
-        if page == .done && alertsRaised != raised { return }
+        // Saving found something due, and an alert wants the 未完成 page. The sessions have ended,
+        // so their popover must close too: what is changed in it from now on would not be saved.
+        if page == .done && alertsRaised != raised {
+            settingsCloseTick += 1
+            return
+        }
         self.page = page
         UserDefaults.standard.set(page.rawValue, forKey: "panelPage")
     }

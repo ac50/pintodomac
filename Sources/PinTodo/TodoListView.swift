@@ -35,6 +35,7 @@ struct TodoListView: View {
                 .onChange(of: model.undone.map(\.id)) { _, ids in
                     if let id = settingsFor, !ids.contains(id) { settingsFor = nil }
                 }
+                .onChange(of: model.settingsCloseTick) { settingsFor = nil }
             }
 
             TextField("添加待办…", text: $draft)
