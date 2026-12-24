@@ -133,6 +133,15 @@ final class CompletionsTests: XCTestCase {
         XCTAssertFalse(Board(todos: [deleted], results: [result]).canUntick(today, at: now, calendar: cal))
         XCTAssertFalse(Board(todos: [undone], results: [result]).canUntick(today, at: now, calendar: cal))
         XCTAssertFalse(Board(results: [result]).canUntick(today, at: now, calendar: cal))
+
+        // Done on both days: only the day of the line decides.
+        let both = Board(todos: [done], results: [row(a, "2026-12-22", "2026-12-22 20:00"), result])
+        XCTAssertTrue(both.canUntick(today, at: now, calendar: cal))
+        XCTAssertFalse(both.canUntick(try line(both, a, "2026-12-22"), at: now, calendar: cal))
+        // Today's line, but the todo was last done yesterday: only its completedAt decides.
+        var yesterday = done
+        yesterday.completedAt = at("2026-12-22 20:00")
+        XCTAssertFalse(Board(todos: [yesterday], results: [result]).canUntick(today, at: now, calendar: cal))
     }
 
     func testTickedTwiceTodayCanBeUnticked() throws {

@@ -177,9 +177,27 @@ final class HistoryTests: XCTestCase {
         let everything = HistoryQuery(range: .all, sort: .title)
         XCTAssertEqual(ask(everything, at: now), ["买咖啡豆 20:30", "运动 20:00"])
         XCTAssertEqual(ask(everything, at: at("2026-12-24 08:00")), ["买咖啡豆 12-23 20:30", "运动 12-23 20:00"])
+
+        // From here on each question differs from the one before it in a single thing.
+        XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "买咖啡豆 20:30", "运动 20:00"])
+        XCTAssertEqual(ask(HistoryQuery(range: .today, reversed: true), at: now),
+                       ["# 12月23日 周三", "运动 20:00", "买咖啡豆 20:30"])
+        XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "买咖啡豆 20:30", "运动 20:00"])
+        let results = board.results
+        board.delete(b, at: now, calendar: cal)
+        XCTAssertEqual(board.results, results, "only the todos changed")
+        XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "运动 20:00"])
+        board.results.append(row(unknown, "搬家", "2026-12-23 08:00"))
+        XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "运动 20:00", "搬家 08:00"])
     }
 
     // MARK: What a line says
+
+    /// The page tells its lines apart by these.
+    func testLineIds() {
+        XCTAssertEqual(page(threeDays).lines.prefix(2).map(\.id),
+                       ["t-12月23日 周三", "r-00000000-0000-4000-8000-00000000000A-2026-12-23"])
+    }
 
     func testOnlyTodaysLineIsLive() {
         var board = Board(todos: [Todo(id: a, title: "运动", isDaily: true, createdAt: created)],

@@ -132,6 +132,14 @@ final class EdgeStayTests: XCTestCase {
         XCTAssertTrue(settings.shouldClose(inside: false, busy: false, at: t(10.75)))
     }
 
+    func testComingBackEndsTheTimeAMenuGives() {
+        var stay = EdgeStay(armed: true)
+        stay.menuClosed(at: t(5))
+        XCTAssertFalse(stay.shouldClose(inside: true, busy: false, at: t(5.25)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(5.5)))
+        XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(6)))
+    }
+
     func testAMenuDoesNotCutAnAlertShort() {
         var stay = EdgeStay(armed: false)
         stay.menuClosed(at: t(1))
