@@ -142,3 +142,20 @@ private struct DayCalendar: View {
         .onAppear { turned = nil }
     }
 }
+
+extension Binding {
+    /// Whether the settings of `key` are the open ones, for a page that holds which row's are. When they change
+    /// from one row to another, the first popover says late that it closed, and that must not close the second.
+    func holds<Key: Equatable>(_ key: Key) -> Binding<Bool> where Value == Key? {
+        Binding<Bool>(
+            get: { wrappedValue == key },
+            set: { shown in
+                if shown {
+                    wrappedValue = key
+                } else if wrappedValue == key {
+                    wrappedValue = nil
+                }
+            }
+        )
+    }
+}

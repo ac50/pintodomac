@@ -10,8 +10,8 @@ struct DonePage: View {
     @Binding var filter: String
     /// Set once more than the first `step` completions are shown.
     @State private var grown: Grown? = nil
-    /// The line whose settings are open, if any. By todo and day: a daily todo has a line for every day.
-    @State private var settingsFor: RecordKey? = nil
+    /// The line whose settings are open, if any.
+    @State private var settingsFor: OpenSettings? = nil
 
     /// How many completions are shown at first, and how many more each time.
     private static let step = 200
@@ -27,7 +27,7 @@ struct DonePage: View {
             if page.lines.isEmpty {
                 nothing
             } else {
-                list(page, limit) { grown = Grown(question: question, limit: limit + Self.step) }
+                list(page, question, limit) { grown = Grown(question: question, limit: limit + Self.step) }
                     // A new question starts at the top. The limit is not part of it: showing more must not scroll.
                     .id(question)
             }
@@ -37,6 +37,8 @@ struct DonePage: View {
         .onChange(of: settingsLineIsGone(from: page.lines)) { _, gone in
             if gone { settingsFor = nil }
         }
+        // Or the settings would open by themselves on the way back to the earlier question.
+        .onChange(of: question) { settingsFor = nil }
     }
 
     // MARK: Controls
@@ -117,7 +119,8 @@ struct DonePage: View {
     }
 
     /// `limit` is how many completions `page` holds at most; `showMore` raises it.
-    private func list(_ page: HistoryPage, _ limit: Int, showMore: @escaping () -> Void) -> some View {
+    private func list(_ page: HistoryPage, _ question: Question, _ limit: Int,
+                      showMore: @escaping () -> Void) -> some View {
         ScrollView {
             // The titles are ordinary lines: pinned ones would lie over the rows, as the panel is translucent.
             LazyVStack(alignment: .leading, spacing: 0) {
@@ -132,7 +135,8 @@ struct DonePage: View {
                             .padding(.bottom, 2)
                             .accessibilityAddTraits(.isHeader)
                     case .row(let row):
-                        DoneRow(row: row, showsSettings: showsSettings(of: row.completion.id),
+                        DoneRow(row: row,
+                                showsSettings: $settingsFor.holds(OpenSettings(question: question, key: row.completion.id)),
                                 untick: { model.untick(row.completion) },
                                 addAgain: { model.addAgain(row.completion) },
                                 delete: { model.delete(row.completion.todoId) },
@@ -158,26 +162,9 @@ struct DonePage: View {
         }
     }
 
-    // MARK: Settings
-
-    /// Whether the settings of this line are the open ones. When they change from one line to another,
-    /// the first popover says late that it closed, and that must not close the second.
-    private func showsSettings(of key: RecordKey) -> Binding<Bool> {
-        Binding(
-            get: { settingsFor == key },
-            set: { shown in
-                if shown {
-                    settingsFor = key
-                } else if settingsFor == key {
-                    settingsFor = nil
-                }
-            }
-        )
-    }
-
     /// Whether settings are open for a line that is not listed any more. Looks at the lines only while some are open.
     private func settingsLineIsGone(from lines: [HistoryLine]) -> Bool {
-        guard let key = settingsFor else { return false }
+        guard let key = settingsFor?.key else { return false }
         return !lines.contains { line in
             if case .row(let row) = line { return row.completion.id == key }
             return false
@@ -195,6 +182,14 @@ private struct Question: Hashable {
 private struct Grown {
     let question: Question
     let limit: Int
+}
+
+/// The line whose settings are open. With the question, so that the same line in the list of another question
+/// does not open them again in its first drawing.
+private struct OpenSettings: Equatable {
+    let question: Question
+    /// The todo and the day: a daily todo has a line for every day.
+    let key: RecordKey
 }
 
 /// One completion: circle, title, and when it was done. It gets all it shows as a value and does not observe the model.

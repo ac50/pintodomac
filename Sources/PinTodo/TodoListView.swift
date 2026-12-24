@@ -15,7 +15,7 @@ struct TodoListView: View {
             ScrollViewReader { proxy in
                 List {
                     ForEach(model.undone) { todo in
-                        TodoRow(todo: todo, model: model, showsSettings: showsSettings(of: todo.id))
+                        TodoRow(todo: todo, model: model, showsSettings: $settingsFor.holds(todo.id))
                     }
                     .onMove { source, destination in
                         let undone = model.undone
@@ -48,21 +48,6 @@ struct TodoListView: View {
                     draft = ""
                 }
         }
-    }
-
-    /// Whether the settings of `id` are the open ones. When they change from one todo to another,
-    /// the first popover says late that it closed, and that must not close the second.
-    private func showsSettings(of id: UUID) -> Binding<Bool> {
-        Binding(
-            get: { settingsFor == id },
-            set: { shown in
-                if shown {
-                    settingsFor = id
-                } else if settingsFor == id {
-                    settingsFor = nil
-                }
-            }
-        )
     }
 
     /// Scrolls to a todo that was just added and opens its settings. In this order: a popover on a row
