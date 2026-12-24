@@ -138,8 +138,10 @@ struct DonePage: View {
                         DoneRow(row: row,
                                 showsSettings: $settingsFor.holds(OpenSettings(question: question, key: row.completion.id)),
                                 untick: { model.untick(row.completion) },
-                                addAgain: { model.addAgain(row.completion) },
-                                delete: { model.delete(row.completion.todoId) },
+                                // These two take away the row, or the whole page, whose context menu is still
+                                // finishing; clicks might be ignored for a while afterwards. So one turn later.
+                                addAgain: { DispatchQueue.main.async { model.addAgain(row.completion) } },
+                                delete: { DispatchQueue.main.async { model.delete(row.completion.todoId) } },
                                 settings: { TodoSettings(model: model, id: row.completion.todoId) })
                     }
                 }

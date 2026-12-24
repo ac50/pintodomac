@@ -67,7 +67,9 @@ struct TodoListView: View {
         }
         settingsFor = id
         try? await Task.sleep(for: .milliseconds(500))
-        if Task.isCancelled { return }
+        // The request is cleared as soon as the popover is open, but this is cancelled only at the next update
+        // of the view, so the request is what tells.
+        guard !Task.isCancelled, model.settingsRequest == id else { return }
         // The popover did not open. Given up, so that it does not open by itself later.
         if settingsFor == id { settingsFor = nil }
         model.dropSettingsRequest()

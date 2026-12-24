@@ -45,8 +45,8 @@ struct PanelContent: View {
     }
 }
 
-/// Lets the click that makes the panel key act as well, where the system has a way to say so.
-/// TodoPanel.sendEvent does the same for older systems.
+/// A second safeguard, from macOS 15 on, for the click that makes the panel key to act as well.
+/// TodoPanel.sendEvent is what makes it act, on every system.
 private struct FirstClicks: ViewModifier {
     func body(content: Content) -> some View {
         if #available(macOS 15.0, *) {

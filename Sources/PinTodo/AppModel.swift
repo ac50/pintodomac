@@ -110,6 +110,8 @@ final class AppModel: ObservableObject {
     private var autoOpened: UUID?
     /// How often something came due. show(_:) compares it to learn whether its own saving raised an alert.
     private var alertsRaised = 0
+    /// The system uptime when an alert was last raised.
+    private var lastAlert = -TimeInterval.infinity
     /// One for the model's whole life: it keeps the sorted completions from one redraw to the next.
     private let history = HistoryList()
     private var subscriptions: Set<AnyCancellable> = []
@@ -223,9 +225,12 @@ final class AppModel: ObservableObject {
         // Before the sessions end, or the end of one would send the focus to an add field that is leaving.
         dropSettingsRequest()
         for id in Array(sessions.keys) { endEditing(id) }
-        // Saving found something due, and an alert wants the 未完成 page. The sessions have ended,
-        // so their popover must close too: what is changed in it from now on would not be saved.
-        if page == .done && alertsRaised != raised {
+        // An alert wants the 未完成 page, and this click must not cover it: the saving above raised it, however
+        // long that took, or the same click did before it got here, as its press closes an open popover, which
+        // saves too. The sessions have ended, so their popover must close as well: what is changed in it from
+        // now on would not be saved.
+        if page == .done
+            && (alertsRaised != raised || ProcessInfo.processInfo.systemUptime - lastAlert < 0.5) {
             settingsCloseTick += 1
             return
         }
@@ -294,6 +299,10 @@ final class AppModel: ObservableObject {
     func toggle(_ id: UUID) {
         // A click on the circle leaves the focus in the title field, and the row is about to go.
         if titleEdit?.id == id { endTyping() }
+        // Ticking copies the levels and times into the day's result for good, and the popover may report its
+        // end only after this click. Only with a session: endEditing alone would also move the focus when
+        // the settings have not opened yet.
+        if sessions[id] != nil { endEditing(id) }
         change { $0.toggle(id, at: $1, calendar: calendar) }
     }
 
@@ -341,7 +350,10 @@ final class AppModel: ObservableObject {
         guard let edit = titleEdit, id == nil || id == edit.id else { return }
         // First, so that asking again saves nothing: Return, losing focus and the field going away all ask.
         titleEdit = nil
-        if edit.text != edit.original { rename(edit.id, to: edit.text) }
+        // A deleted todo keeps its title: its field goes away, and asks, only after the delete.
+        if edit.text != edit.original && board.todo(edit.id)?.deletedAt == nil {
+            rename(edit.id, to: edit.text)
+        }
     }
 
     /// Esc: ends the edit without saving.
@@ -361,6 +373,8 @@ final class AppModel: ObservableObject {
     /// Opens a session on the todo as it is now; nil when the todo is gone.
     /// The popover shows no title, so the title is never committed through it (renaming is a double click).
     func beginEditing(_ id: UUID) -> EditSession? {
+        // An earlier popover may have gone away with its row without saying so: its changes are saved first.
+        saveSession(id)
         // The popover is up, which is what was asked for.
         if settingsRequest == id { settingsRequest = nil }
         guard let todo = board.todo(id) else { return nil }
@@ -400,6 +414,11 @@ final class AppModel: ObservableObject {
             autoOpened = nil
             addFieldFocusTick += 1
         }
+        saveSession(id)
+    }
+
+    /// Takes the session out and saves what it holds. No session: nothing.
+    private func saveSession(_ id: UUID) {
         guard let session = sessions.removeValue(forKey: id) else { return }
         change {
             $0.finishEditing(id, opened: session.opened, left: session.left, dailyToggled: session.dailyToggled,
@@ -420,7 +439,7 @@ final class AppModel: ObservableObject {
     private func minutePassed() {
         setMinuteTimer()
         check()
-        // Not after the check, which may wait for a sync: the panel opens on time.
+        // Does not wait for the check's sync: the panel opens on time.
         if timedOpening.isDue(every: timedOpen, at: Date(), calendar: calendar) { timedOpens.send() }
     }
 
@@ -428,8 +447,8 @@ final class AppModel: ObservableObject {
     /// Mac sleeps and stay off the minute from then on. In the common modes, so it also fires while a menu is open.
     private func setMinuteTimer() {
         minuteTimer?.invalidate()
-        let next = calendar.nextDate(after: Date(), matching: DateComponents(second: 0),
-                                     matchingPolicy: .nextTime) ?? Date() + 60
+        // Always later than now, so the timer cannot set itself again and again within one minute.
+        let next = WireTime.minute(Date()) + 60
         let timer = Timer(fire: next, interval: 0, repeats: false) { [weak self] _ in self?.minutePassed() }
         RunLoop.main.add(timer, forMode: .common)
         minuteTimer = timer
@@ -470,6 +489,7 @@ final class AppModel: ObservableObject {
         self.now = now
         if due {
             alertsRaised += 1
+            lastAlert = ProcessInfo.processInfo.systemUptime
             show(.undone)
             alerts.send()
         }

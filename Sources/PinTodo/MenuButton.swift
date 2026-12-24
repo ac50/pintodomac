@@ -7,6 +7,9 @@ struct MenuButton: View {
     private let label: String
     /// Asked for at each click, so the ticks are up to date.
     private let items: () -> [NSMenuItem]
+    /// The last menu, kept until the next one opens. A ChoiceItem is its own target, which a menu item does not
+    /// retain, and nothing promises that a pick is reported before popUp returns.
+    private static var lastMenu: NSMenu?
 
     init(_ label: String, items: @escaping () -> [NSMenuItem]) {
         self.label = label
@@ -29,6 +32,7 @@ struct MenuButton: View {
         let menu = NSMenu()
         menu.autoenablesItems = false
         menu.items = items()
+        Self.lastMenu = menu
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
     }
 }
