@@ -19,6 +19,9 @@ struct TitleEdit: Equatable {
     var text: String
 }
 
+/// The panel's two pages (done-page design 5.1).
+enum PanelPage: String { case undone, done }
+
 /// The app's state: all records, the time they were last checked, and how the panel is shown.
 final class AppModel: ObservableObject {
     static let shared = AppModel()
@@ -37,6 +40,16 @@ final class AppModel: ObservableObject {
     /// Whether adding a todo opens its settings (menu: 添加后打开设置).
     @Published var openSettingsAfterAdd: Bool {
         didSet { UserDefaults.standard.set(openSettingsAfterAdd, forKey: "openSettingsAfterAdd") }
+    }
+    /// The page shown. Only show(_:) changes it.
+    @Published private(set) var page: PanelPage
+    /// What the menus of the 已完成 page say.
+    @Published var historyQuery: HistoryQuery {
+        didSet {
+            UserDefaults.standard.set(historyQuery.range.rawValue, forKey: "historyRange")
+            UserDefaults.standard.set(historyQuery.sort.rawValue, forKey: "historySort")
+            UserDefaults.standard.set(historyQuery.reversed, forKey: "historyReversed")
+        }
     }
     /// The todo whose settings the list should open now. Cleared once they are open, or will not open.
     @Published private(set) var settingsRequest: UUID?
@@ -87,6 +100,10 @@ final class AppModel: ObservableObject {
     private var sessions: [UUID: EditSession] = [:]
     /// The todo whose settings were opened by adding it, until that popover ends.
     private var autoOpened: UUID?
+    /// How often something came due. show(_:) compares it to learn whether its own saving raised an alert.
+    private var alertsRaised = 0
+    /// One for the model's whole life: it keeps the sorted completions from one redraw to the next.
+    private let history = HistoryList()
     private var subscriptions: Set<AnyCancellable> = []
     private lazy var engine = SyncEngine(model: self)
     /// A check is waiting for its sync (5.7 step 1); checks asked for meanwhile are that check.
@@ -102,6 +119,16 @@ final class AppModel: ObservableObject {
         _edgeDocked = Published(initialValue: UserDefaults.standard.object(forKey: "edgeDocked") as? Bool ?? false)
         _openSettingsAfterAdd = Published(
             initialValue: UserDefaults.standard.object(forKey: "openSettingsAfterAdd") as? Bool ?? true)
+        _page = Published(initialValue: (UserDefaults.standard.object(forKey: "panelPage") as? String)
+            .flatMap(PanelPage.init(rawValue:)) ?? .undone)
+        // What was never saved, or is not known, falls back to the query's own default.
+        var query = HistoryQuery()
+        if let days = UserDefaults.standard.object(forKey: "historyRange") as? Int,
+           let range = HistoryRange(rawValue: days) { query.range = range }
+        if let name = UserDefaults.standard.object(forKey: "historySort") as? String,
+           let sort = HistorySort(rawValue: name) { query.sort = sort }
+        if let reversed = UserDefaults.standard.object(forKey: "historyReversed") as? Bool { query.reversed = reversed }
+        _historyQuery = Published(initialValue: query)
         _syncSettings = Published(initialValue: SyncSettings(
             enabled: UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? false,
             server: UserDefaults.standard.string(forKey: "syncServer") ?? "",
@@ -155,7 +182,11 @@ final class AppModel: ObservableObject {
     }
 
     var undone: [Todo] { board.undone(at: now, calendar: calendar) }
-    var done: [Todo] { board.done(at: now, calendar: calendar) }
+
+    /// The lines of the 已完成 page: the first `limit` completions that match its menus and `filter`.
+    func historyPage(filter: String, limit: Int) -> HistoryPage {
+        history.page(of: board, historyQuery, filter: filter, limit: limit, at: now, calendar: calendar)
+    }
 
     /// A check (5.7): syncs first when it should and waits for that at most SyncTiming.preCheckWait, then finishCheck.
     /// Runs at launch, every minute, on waking, when the clock or time zone changes, and when the app becomes active.
@@ -167,6 +198,24 @@ final class AppModel: ObservableObject {
             self?.checkWaiting = false
             self?.finishCheck()
         }
+    }
+
+    // MARK: Pages
+
+    /// Every change of page goes through here, a tab's and an alert's alike. Already there: nothing happens,
+    /// so an alert does not interrupt typing on the 未完成 page.
+    func show(_ page: PanelPage) {
+        guard page != self.page else { return }
+        let raised = alertsRaised
+        // Saved while the old page is still there: a view that is going away may never say so.
+        endTyping()
+        // Before the sessions end, or the end of one would send the focus to an add field that is leaving.
+        dropSettingsRequest()
+        for id in Array(sessions.keys) { endEditing(id) }
+        // Saving found something due, and an alert wants the 未完成 page.
+        if page == .done && alertsRaised != raised { return }
+        self.page = page
+        UserDefaults.standard.set(page.rawValue, forKey: "panelPage")
     }
 
     // MARK: Sync
@@ -224,6 +273,11 @@ final class AppModel: ObservableObject {
         // A click on the circle leaves the focus in the title field, and the row is about to go.
         if titleEdit?.id == id { endTyping() }
         change { $0.toggle(id, at: $1, calendar: calendar) }
+    }
+
+    /// The circle on the 已完成 page. Whether it may still be unticked is decided at the moment of the click.
+    func untick(_ completion: Completion) {
+        change { $0.untick(completion, at: $1, calendar: calendar) }
     }
 
     func rename(_ id: UUID, to title: String) {
@@ -366,13 +420,17 @@ final class AppModel: ObservableObject {
         refreshSyncStatus()
     }
 
-    /// 5.7 steps 3 and 4: alerts for what came due after the last check, up to and including `now`;
-    /// then `now` becomes the last check.
+    /// 5.7 steps 3 and 4: alerts for what came due after the last check, up to and including `now`,
+    /// which becomes the last check. An alert shows the 未完成 page, where the todo is.
     private func raiseAlerts(upTo now: Date) {
-        if !board.alerts(after: self.now, upTo: now, calendar: calendar).isEmpty {
+        let due = !board.alerts(after: self.now, upTo: now, calendar: calendar).isEmpty
+        // First: show(_:) may save, which comes through here again and would find the same todos due.
+        self.now = now
+        if due {
+            alertsRaised += 1
+            show(.undone)
             alerts.send()
         }
-        self.now = now
     }
 
     /// Writes the files that differ from the saved board. After a failed write the old board is kept,

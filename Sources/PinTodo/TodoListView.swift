@@ -1,32 +1,27 @@
 import PinTodoCore
 import SwiftUI
 
-/// The panel's content: undone todos, then done ones, then the field for adding.
+/// The 未完成 page: undone todos, then the field for adding.
 struct TodoListView: View {
     @ObservedObject var model: AppModel
-    @State private var draft = ""
+    /// The text in the add field.
+    @Binding var draft: String
     @FocusState private var addFocused: Bool
-    /// The undone todo whose settings are open, if any.
+    /// The todo whose settings are open, if any.
     @State private var settingsFor: UUID? = nil
-    /// The same among today's done todos. One value for both lists would open the settings again
-    /// on the row a todo gets in the other list.
-    @State private var doneSettingsFor: UUID? = nil
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollViewReader { proxy in
                 List {
                     ForEach(model.undone) { todo in
-                        TodoRow(todo: todo, model: model, showsSettings: shows(todo.id, in: $settingsFor))
+                        TodoRow(todo: todo, model: model, showsSettings: showsSettings(of: todo.id))
                     }
                     .onMove { source, destination in
                         let undone = model.undone
                         if let index = source.first, undone.indices.contains(index) {
                             model.moveUndone(undone[index].id, to: destination)
                         }
-                    }
-                    ForEach(model.done) { todo in
-                        TodoRow(todo: todo, model: model, showsSettings: shows(todo.id, in: $doneSettingsFor))
                     }
                 }
                 .listStyle(.plain)
@@ -39,9 +34,6 @@ struct TodoListView: View {
                 // would open by themselves when the todo comes back.
                 .onChange(of: model.undone.map(\.id)) { _, ids in
                     if let id = settingsFor, !ids.contains(id) { settingsFor = nil }
-                }
-                .onChange(of: model.done.map(\.id)) { _, ids in
-                    if let id = doneSettingsFor, !ids.contains(id) { doneSettingsFor = nil }
                 }
             }
 
@@ -59,14 +51,14 @@ struct TodoListView: View {
 
     /// Whether the settings of `id` are the open ones. When they change from one todo to another,
     /// the first popover says late that it closed, and that must not close the second.
-    private func shows(_ id: UUID, in open: Binding<UUID?>) -> Binding<Bool> {
+    private func showsSettings(of id: UUID) -> Binding<Bool> {
         Binding(
-            get: { open.wrappedValue == id },
+            get: { settingsFor == id },
             set: { shown in
                 if shown {
-                    open.wrappedValue = id
-                } else if open.wrappedValue == id {
-                    open.wrappedValue = nil
+                    settingsFor = id
+                } else if settingsFor == id {
+                    settingsFor = nil
                 }
             }
         )

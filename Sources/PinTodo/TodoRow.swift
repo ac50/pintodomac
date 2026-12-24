@@ -1,7 +1,7 @@
 import PinTodoCore
 import SwiftUI
 
-/// One line of the list: tick, title, and the marks that say when it matters.
+/// One line of the 未完成 page: tick, title, and the marks that say when it matters.
 struct TodoRow: View {
     let todo: Todo
     @ObservedObject var model: AppModel
@@ -14,7 +14,7 @@ struct TodoRow: View {
             Button {
                 model.toggle(todo.id)
             } label: {
-                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                Image(systemName: "circle")
             }
             .buttonStyle(.plain)
 
@@ -43,8 +43,6 @@ struct TodoRow: View {
         }
     }
 
-    private var isDone: Bool { todo.isDone(at: model.now, calendar: model.calendar) }
-
     @ViewBuilder private var title: some View {
         if model.titleEdit?.id == todo.id {
             TextField("", text: Binding(
@@ -64,7 +62,6 @@ struct TodoRow: View {
             .onDisappear { model.commitTitleEdit(todo.id) }
         } else {
             Text(todo.title)
-                .strikethrough(isDone)
                 .lineLimit(2)
                 .onTapGesture(count: 2) { model.beginTitleEdit(todo) }
         }
@@ -80,7 +77,7 @@ struct TodoRow: View {
 }
 
 extension TodoStatus {
-    /// The colour a status is shown in: on a row, and on the strip of a docked panel.
+    /// The colour a status is shown in: on a row, on the 未完成 tab, and on the strip of a docked panel.
     var color: Color {
         switch self {
         case .normal: return .primary

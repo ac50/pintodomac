@@ -3,7 +3,7 @@ import Combine
 import PinTodoCore
 import SwiftUI
 
-/// The window that shows the list: no title bar, on every Space, and floating when pinned.
+/// The window that shows the two pages: no title bar, on every Space, and floating when pinned.
 /// Docked to a screen edge it always floats, collapses to a thin strip, and opens while
 /// the pointer is on it.
 final class TodoPanel: NSPanel {
@@ -44,6 +44,9 @@ final class TodoPanel: NSPanel {
         // The handle at the top is the only place to move the panel by.
         isMovableByWindowBackground = false
         hidesOnDeactivate = false
+        // The app is hardly ever the active one. Set before the panel is first shown: a later change
+        // waits for the window to become active.
+        allowsToolTipsWhenApplicationIsInactive = true
         isReleasedWhenClosed = false
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         minSize = NSSize(width: 200, height: 160)
@@ -52,7 +55,7 @@ final class TodoPanel: NSPanel {
         background.blendingMode = .behindWindow
         background.state = .active
         background.maskImage = Self.mask(radius: 10)
-        let content = NSHostingView(rootView: PanelContent(model: model))
+        let content = PanelHostingView(rootView: PanelContent(model: model))
         content.sizingOptions = []
         content.frame = frame
         content.autoresizingMask = [.width, .height]
@@ -118,10 +121,20 @@ final class TodoPanel: NSPanel {
     /// A fixed, short time. The default grows with the distance and drags on across screens.
     override func animationResizeTime(_ newFrame: NSRect) -> TimeInterval { 0.15 }
 
-    /// Notes the last key press: typing keeps the docked panel open.
+    /// Notes the last key press: typing keeps the docked panel open. And makes a click act at once: the panel
+    /// is usually not the key window, and the system would spend the first click on making it that.
+    /// The app is not activated. A press on the handle takes the keyboard no more than it did.
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown { lastKeyDown = Date() }
+        if event.type == .leftMouseDown, !isKeyWindow, !hitsHandle(event) { makeKey() }
         super.sendEvent(event)
+    }
+
+    /// Whether a click lands on the handle the panel is moved by.
+    private func hitsHandle(_ event: NSEvent) -> Bool {
+        guard let content = contentView, let parent = content.superview else { return false }
+        // hitTest takes a point in the coordinates of the parent.
+        return content.hitTest(parent.convert(event.locationInWindow, from: nil)) is HandleView
     }
 
     /// The pointer came onto the panel: a collapsed one opens.
@@ -345,4 +358,10 @@ final class TodoPanel: NSPanel {
         image.resizingMode = .stretch
         return image
     }
+}
+
+/// Hosts the panel's content and accepts the first click, in case the panel is not yet key when
+/// TodoPanel.sendEvent passes the click on.
+private final class PanelHostingView: NSHostingView<PanelContent> {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
