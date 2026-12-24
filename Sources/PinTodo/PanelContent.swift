@@ -8,6 +8,8 @@ struct PanelContent: View {
     @ObservedObject var model: AppModel
     /// The text in the add field. Kept here because its page goes away when the other one is shown.
     @State private var addDraft = ""
+    /// The text in the filter field of the 已完成 page, kept here for the same reason.
+    @State private var historyFilter = ""
 
     var body: some View {
         ZStack {
@@ -22,7 +24,7 @@ struct PanelContent: View {
                 PageTabs(model: model)
                 switch model.page {
                 case .undone: TodoListView(model: model, draft: $addDraft)
-                case .done: DonePage(model: model)
+                case .done: DonePage(model: model, filter: $historyFilter)
                 }
             }
             .frame(minWidth: 200, minHeight: 160)

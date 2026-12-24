@@ -95,6 +95,13 @@ final class TodoPanel: NSPanel {
                 }
                 .store(in: &subscriptions)
         }
+        // The item picked may lie outside the panel, and the pointer with it.
+        NotificationCenter.default.publisher(for: NSMenu.didEndTrackingNotification)
+            .sink { [weak self] _ in
+                guard let self, self.docked, !self.model.collapsed else { return }
+                self.stay.menuClosed(at: Date())
+            }
+            .store(in: &subscriptions)
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .sink { [weak self] _ in self?.recover("screens-changed") }
             .store(in: &subscriptions)
@@ -214,6 +221,8 @@ final class TodoPanel: NSPanel {
         background.maskImage = Self.mask(radius: 10)
         setFrame(dock.panel, display: true, animate: isVisible)
         invalidateShadow()
+        // In the default mode on purpose: it stands still while a menu is open, so the panel does not
+        // collapse from under it.
         watch = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.look() }
     }
 

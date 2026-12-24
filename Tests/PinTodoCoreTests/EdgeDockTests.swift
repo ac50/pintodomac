@@ -89,4 +89,53 @@ final class EdgeStayTests: XCTestCase {
         XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(62)))
         XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(62.5)))
     }
+
+    func testOpenedOnItsOwnClosesAtItsLimit() {
+        var stay = EdgeStay(armed: false, until: t(10))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(0)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(9.75)))
+        XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(10)))
+    }
+
+    func testThePointerComingInLiftsTheLimit() {
+        var stay = EdgeStay(armed: false, until: t(10))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(0)))
+        XCTAssertFalse(stay.shouldClose(inside: true, busy: false, at: t(5)))
+        XCTAssertFalse(stay.shouldClose(inside: true, busy: false, at: t(12)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(12.25)))
+        XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(12.75)))
+    }
+
+    func testBusyHoldsItPastTheLimit() {
+        var stay = EdgeStay(armed: false, until: t(10))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(0)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: true, at: t(10)))
+        XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(11)))
+    }
+
+    func testAMenuGivesThePointerTimeToComeBack() {
+        var stay = EdgeStay(armed: true)
+        XCTAssertFalse(stay.shouldClose(inside: true, busy: false, at: t(0)))
+        stay.menuClosed(at: t(5))
+        // A copy for the second half: the menu opened the settings, which keep the panel busy for a while.
+        var settings = stay
+
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(5.25)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(7.75)))
+        XCTAssertTrue(stay.shouldClose(inside: false, busy: false, at: t(8)))
+
+        for quarter in 0...19 {
+            XCTAssertFalse(settings.shouldClose(inside: false, busy: true, at: t(5.25 + Double(quarter) / 4)))
+        }
+        XCTAssertFalse(settings.shouldClose(inside: false, busy: false, at: t(10.25)))
+        XCTAssertFalse(settings.shouldClose(inside: false, busy: false, at: t(10.5)))
+        XCTAssertTrue(settings.shouldClose(inside: false, busy: false, at: t(10.75)))
+    }
+
+    func testAMenuDoesNotCutAnAlertShort() {
+        var stay = EdgeStay(armed: false)
+        stay.menuClosed(at: t(1))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(1.25)))
+        XCTAssertFalse(stay.shouldClose(inside: false, busy: false, at: t(60)))
+    }
 }
