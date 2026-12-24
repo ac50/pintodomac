@@ -1,34 +1,77 @@
 import PinTodoCore
 import SwiftUI
 
-/// The panel's content: undone todos, then done ones, then the field for adding.
+/// The 未完成 page: undone todos, then the field for adding.
 struct TodoListView: View {
     @ObservedObject var model: AppModel
-    @State private var draft = ""
+    /// The text in the add field.
+    @Binding var draft: String
+    @FocusState private var addFocused: Bool
+    /// The todo whose settings are open, if any.
+    @State private var settingsFor: UUID? = nil
 
     var body: some View {
         VStack(spacing: 0) {
-            List {
-                ForEach(model.list.undone) { todo in
-                    TodoRow(todo: todo, model: model)
+            ScrollViewReader { proxy in
+                List {
+                    ForEach(model.undone) { todo in
+                        TodoRow(todo: todo, model: model, showsSettings: $settingsFor.holds(todo.id))
+                    }
+                    .onMove { source, destination in
+                        let undone = model.undone
+                        if let index = source.first, undone.indices.contains(index) {
+                            model.moveUndone(undone[index].id, to: destination)
+                        }
+                    }
                 }
-                .onMove { source, destination in
-                    model.change { $0.moveUndone(from: source, to: destination) }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
+                // Also runs when the list is new, which onChange does not.
+                .task(id: model.settingsRequest) {
+                    if let id = model.settingsRequest { await openSettings(id, proxy) }
                 }
-                ForEach(model.list.done) { todo in
-                    TodoRow(todo: todo, model: model)
+                // A row that goes away may not say that its popover closed, and the settings
+                // would open by themselves when the todo comes back.
+                .onChange(of: model.undone.map(\.id)) { _, ids in
+                    if let id = settingsFor, !ids.contains(id) { settingsFor = nil }
                 }
+                .onChange(of: model.settingsCloseTick) { settingsFor = nil }
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
 
             TextField("添加待办…", text: $draft)
                 .textFieldStyle(.plain)
+                .focused($addFocused)
                 .padding(10)
+                .onChange(of: model.addFieldFocusTick) { addFocused = true }
                 .onSubmit {
-                    model.change { $0.add(draft) }
+                    model.add(draft)
                     draft = ""
                 }
         }
+    }
+
+    /// Scrolls to a todo that was just added and opens its settings. In this order: a popover on a row
+    /// out of sight does not open, and nothing says so. Once it is open the request is cleared,
+    /// which cancels this.
+    @MainActor
+    private func openSettings(_ id: UUID, _ proxy: ScrollViewProxy) async {
+        // The list may be as new as the request.
+        try? await Task.sleep(for: .milliseconds(50))
+        if Task.isCancelled { return }
+        proxy.scrollTo(id)
+        try? await Task.sleep(for: .milliseconds(150))
+        if Task.isCancelled { return }
+        guard !model.collapsed, model.undone.contains(where: { $0.id == id }) else {
+            model.dropSettingsRequest()
+            return
+        }
+        settingsFor = id
+        try? await Task.sleep(for: .milliseconds(500))
+        // The request is cleared as soon as the popover is open, but this is cancelled only at the next update
+        // of the view, so the request is what tells.
+        guard !Task.isCancelled, model.settingsRequest == id else { return }
+        // The popover did not open. Given up, so that it does not open by itself later.
+        if settingsFor == id { settingsFor = nil }
+        model.dropSettingsRequest()
     }
 }
