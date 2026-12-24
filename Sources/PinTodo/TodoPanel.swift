@@ -79,6 +79,10 @@ final class TodoPanel: NSPanel {
         model.alerts
             .sink { [weak self] in self?.alert() }
             .store(in: &subscriptions)
+        // Done at once, not on a later turn: the model saves the title as soon as send() returns.
+        model.typingEnds
+            .sink { [weak self] in self?.endTyping() }
+            .store(in: &subscriptions)
         for name in [NSWindow.didMoveNotification, NSWindow.didEndLiveResizeNotification] {
             NotificationCenter.default.publisher(for: name, object: self)
                 .sink { [weak self] _ in
@@ -218,6 +222,18 @@ final class TodoPanel: NSPanel {
     private var isEditingText: Bool {
         guard let editor = firstResponder as? NSTextView else { return false }
         return !editor.string.isEmpty || editor.hasMarkedText()
+    }
+
+    /// Takes the text being typed as it stands, then gives up the keyboard focus.
+    private func endTyping() {
+        if let editor = firstResponder as? NSTextView, editor.hasMarkedText() {
+            // Letters still in the input method go in the way it commits them, so the field's binding hears of them.
+            let range = editor.markedRange()
+            let typed = (editor.string as NSString).substring(with: range)
+            editor.inputContext?.discardMarkedText()
+            editor.insertText(typed, replacementRange: range)
+        }
+        if !makeFirstResponder(nil) { endEditing(for: nil) }
     }
 
     // MARK: Screens

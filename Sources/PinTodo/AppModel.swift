@@ -10,6 +10,15 @@ struct EditSession: Equatable {
     var dailyToggled: Bool
 }
 
+/// A title being edited in place.
+struct TitleEdit: Equatable {
+    let id: UUID
+    /// The title when the edit began. When the text is still this, nothing is saved:
+    /// another device may have renamed the todo meanwhile.
+    let original: String
+    var text: String
+}
+
 /// The app's state: all records, the time they were last checked, and how the panel is shown.
 final class AppModel: ObservableObject {
     static let shared = AppModel()
@@ -29,10 +38,17 @@ final class AppModel: ObservableObject {
     @Published var openSettingsAfterAdd: Bool {
         didSet { UserDefaults.standard.set(openSettingsAfterAdd, forKey: "openSettingsAfterAdd") }
     }
-    /// The todo whose row should open its settings now; the row clears it once the popover is up.
-    @Published var settingsRequest: UUID?
+    /// The todo whose settings the list should open now. Cleared once they are open, or will not open.
+    @Published private(set) var settingsRequest: UUID?
     /// Bumped when a popover that was opened by settingsRequest ends; the add field takes focus.
     @Published private(set) var addFieldFocusTick = 0
+    /// The title being edited in place, if any. Kept here because a row can go away at any moment.
+    /// Views hear of an edit beginning or ending, not of every letter.
+    private(set) var titleEdit: TitleEdit? {
+        willSet {
+            if newValue?.id != titleEdit?.id { objectWillChange.send() }
+        }
+    }
     /// True while the panel is drawn as its edge strip. The panel sets it; views only read it.
     @Published var collapsed = false
     /// The sync server, its token and the switch (5.11). A new address or token starts over (5.9 重新开始):
@@ -55,6 +71,9 @@ final class AppModel: ObservableObject {
 
     /// Fires when a reminder or a deadline comes due.
     let alerts = PassthroughSubject<Void, Never>()
+    /// Tells the panel to take the text being typed as it stands and give up the keyboard focus.
+    /// The panel does it before send() returns.
+    let typingEnds = PassthroughSubject<Void, Never>()
     let calendar: Calendar
     let storage: Storage
     /// Keeps the minute timer punctual while the panel is hidden or covered; App Nap
@@ -124,10 +143,12 @@ final class AppModel: ObservableObject {
                 }
                 .store(in: &subscriptions)
         }
-        // Quitting ends every open popover's session (5.6). Delivered at once: the app is about to exit.
+        // Quitting saves the title being edited and ends every open popover's session (5.6).
+        // Delivered at once: the app is about to exit.
         NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)
             .sink { [weak self] _ in
                 guard let self else { return }
+                self.endTyping()
                 for id in Array(self.sessions.keys) { self.endEditing(id) }
             }
             .store(in: &subscriptions)
@@ -200,6 +221,8 @@ final class AppModel: ObservableObject {
     }
 
     func toggle(_ id: UUID) {
+        // A click on the circle leaves the focus in the title field, and the row is about to go.
+        if titleEdit?.id == id { endTyping() }
         change { $0.toggle(id, at: $1, calendar: calendar) }
     }
 
@@ -216,11 +239,54 @@ final class AppModel: ObservableObject {
         change { $0.moveUndone(id, to: destination, at: $1, calendar: calendar) }
     }
 
-    // MARK: Editing
+    // MARK: Editing a title
+
+    /// Before a field is taken away: ends the typing in the panel, then saves the title being edited.
+    func endTyping() {
+        typingEnds.send()
+        commitTitleEdit()
+    }
+
+    /// Starts editing this todo's title; an edit of another title is ended first.
+    func beginTitleEdit(_ todo: Todo) {
+        guard titleEdit?.id != todo.id else { return }
+        if titleEdit != nil { endTyping() }
+        titleEdit = TitleEdit(id: todo.id, original: todo.title, text: todo.title)
+    }
+
+    /// The text so far. Ignored unless `id` is the one being edited: a field that is going away may still write.
+    func setTitleEdit(_ id: UUID, _ text: String) {
+        guard titleEdit?.id == id else { return }
+        titleEdit?.text = text
+    }
+
+    /// Saves and ends the edit; with an id, only when the edit is that todo's.
+    func commitTitleEdit(_ id: UUID? = nil) {
+        guard let edit = titleEdit, id == nil || id == edit.id else { return }
+        // First, so that asking again saves nothing: Return, losing focus and the field going away all ask.
+        titleEdit = nil
+        if edit.text != edit.original { rename(edit.id, to: edit.text) }
+    }
+
+    /// Esc: ends the edit without saving.
+    func cancelTitleEdit() {
+        titleEdit = nil
+    }
+
+    // MARK: Editing settings
+
+    /// The settings asked for by adding a todo will not open: forgets the request, and that the add field
+    /// wanted the focus back.
+    func dropSettingsRequest() {
+        settingsRequest = nil
+        autoOpened = nil
+    }
 
     /// Opens a session on the todo as it is now; nil when the todo is gone.
     /// The popover shows no title, so the title is never committed through it (renaming is a double click).
     func beginEditing(_ id: UUID) -> EditSession? {
+        // The popover is up, which is what was asked for.
+        if settingsRequest == id { settingsRequest = nil }
         guard let todo = board.todo(id) else { return nil }
         let values = EditorValues(todo)
         let session = EditSession(opened: values, left: values, dailyToggled: false)
