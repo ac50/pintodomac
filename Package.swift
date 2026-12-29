@@ -7,6 +7,6 @@ let package = Package(
     targets: [
         .target(name: "PinTodoCore"),
         .executableTarget(name: "PinTodo", dependencies: ["PinTodoCore"]),
-        .testTarget(name: "PinTodoCoreTests", dependencies: ["PinTodoCore"]),
+        .testTarget(name: "PinTodoCoreTests", dependencies: ["PinTodoCore"], resources: [.copy("spec-tests")]),
     ]
 )
