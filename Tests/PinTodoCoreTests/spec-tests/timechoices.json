@@ -1,0 +1,136 @@
+{
+ "file": "timechoices.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "minutes without a value",
+   "kind": "minutes",
+   "current": null,
+   "expect": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ]
+  },
+  {
+   "name": "minutes with a value on a step",
+   "kind": "minutes",
+   "current": 30,
+   "expect": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ]
+  },
+  {
+   "name": "minutes with a value off the steps",
+   "kind": "minutes",
+   "current": 7,
+   "expect": [
+    0,
+    5,
+    7,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+   ]
+  },
+  {
+   "name": "minutes with 59",
+   "kind": "minutes",
+   "current": 59,
+   "expect": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    59
+   ]
+  },
+  {
+   "name": "default rounds up",
+   "kind": "default",
+   "now": "2026-12-19T02:43:20Z",
+   "zone": "Asia/Shanghai",
+   "expect": "2026-12-19T03:45:00Z"
+  },
+  {
+   "name": "default on a mark stays",
+   "kind": "default",
+   "now": "2026-12-19T02:45:00Z",
+   "zone": "Asia/Shanghai",
+   "expect": "2026-12-19T03:45:00Z"
+  },
+  {
+   "name": "default crosses midnight",
+   "kind": "default",
+   "now": "2026-12-19T15:58:00Z",
+   "zone": "Asia/Shanghai",
+   "expect": "2026-12-19T17:00:00Z"
+  },
+  {
+   "name": "hour keeps the minute and the day",
+   "kind": "setHour",
+   "time": "2026-12-19T10:07:37Z",
+   "zone": "Asia/Shanghai",
+   "hour": 9,
+   "expect": "2026-12-19T01:07:00Z"
+  },
+  {
+   "name": "minute keeps the hour and the day",
+   "kind": "setMinute",
+   "time": "2026-12-19T10:07:00Z",
+   "zone": "Asia/Shanghai",
+   "minute": 30,
+   "expect": "2026-12-19T10:30:00Z"
+  },
+  {
+   "name": "day keeps the clock",
+   "kind": "setDay",
+   "time": "2026-12-19T10:07:00Z",
+   "zone": "Asia/Shanghai",
+   "day": "2026-12-24T19:00:00Z",
+   "expect": "2026-12-25T10:07:00Z"
+  },
+  {
+   "name": "default drops the seconds before rounding up",
+   "kind": "default",
+   "now": "2026-12-19T02:45:20Z",
+   "zone": "Asia/Shanghai",
+   "expect": "2026-12-19T03:45:00Z"
+  }
+ ]
+}
