@@ -23,7 +23,9 @@ final class EditSpecTests: XCTestCase {
             let op = try c.value("op") as? [String: Any] ?? [:]
             let id = try specId(op["id"])
             switch op["type"] as? String {
-            case "add": after.add(id, title: op["title"] as? String ?? "", at: now, calendar: calendar)
+            case "add":
+                after.add(id, title: op["title"] as? String ?? "", urgency: op["urgency"] as? Int ?? 2,
+                          importance: op["importance"] as? Int ?? 2, at: now, calendar: calendar)
             case "rename": after.rename(id, to: op["title"] as? String ?? "", at: now, calendar: calendar)
             case "commit":
                 guard let todo = before.todo(id) else { throw SpecError(description: "no todo \(id)") }

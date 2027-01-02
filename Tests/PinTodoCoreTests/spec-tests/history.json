@@ -1,0 +1,4108 @@
+{
+ "file": "history.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "range today",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2025-12-01T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-24",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-24T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-16",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-16T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-17",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-17T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-20",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-20T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-25",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-25T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "today",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月25日 周五"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-25",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-25 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "range 3 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2025-12-01T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-24",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-24T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-16",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-16T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-17",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-17T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-20",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-20T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-25",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-25T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "3",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月25日 周五"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-25",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-25 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月21日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "range 7 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2025-12-01T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-24",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-24T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-16",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-16T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-17",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-17T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-20",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-20T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-25",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-25T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "7",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月25日 周五"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-25",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-25 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月21日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-20",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-20 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月17日 周四"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-17",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-17 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "range 30 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2025-12-01T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-24",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-24T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-16",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-16T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-17",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-17T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-20",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-20T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-25",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-25T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "30",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月25日 周五"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-25",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-25 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月21日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-20",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-20 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月17日 周四"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-17",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-17 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月16日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-16",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-16 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "11月24日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-11-24",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-11-24 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "range all",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2025-12-01T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-11-24",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-11-24T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-16",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-16T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-17",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-17T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-20",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-20T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-25",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-25T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月25日 周五"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-25",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-25 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月21日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-20",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-20 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月17日 周四"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-17",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-17 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月16日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-16",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-12-16 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "11月24日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-11-24",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-11-24 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "11月23日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-11-23",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2026-11-23 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "2025年12月30日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2025-12-30",
+      "title": "运动",
+      "time": "20:00",
+      "details": "完成 2025-12-30 20:00\n记录 2025-12-01 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by completion time",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:12:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2025-12-30",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-23 20:41\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "买咖啡豆",
+      "time": "09:12",
+      "details": "完成 2026-12-23 09:12\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "20:30",
+      "details": "完成 2026-12-22 20:30\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "2025年12月30日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2025-12-30",
+      "title": "搬家",
+      "time": "08:00",
+      "details": "完成 2025-12-30 08:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by completion time reversed",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:12:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2025-12-30",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": true,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "2025年12月30日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2025-12-30",
+      "title": "搬家",
+      "time": "08:00",
+      "details": "完成 2025-12-30 08:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "20:30",
+      "details": "完成 2026-12-22 20:30\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "买咖啡豆",
+      "time": "09:12",
+      "details": "完成 2026-12-23 09:12\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-23 20:41\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by creation time",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2026-12-20T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-00000000000B",
+     "createdAt": "2026-12-22T02:00:00Z",
+     "title": "买咖啡豆",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000D",
+     "day": "2026-12-19",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-19T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-22",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "created",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "记录于 12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-22",
+      "title": "买咖啡豆",
+      "time": "12-22 11:00",
+      "details": "完成 2026-12-22 11:00\n记录 2026-12-22 10:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "记录于 12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "12-22 20:30",
+      "details": "完成 2026-12-22 20:30\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "12-21 20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "记录时间未知"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000D",
+      "day": "2026-12-19",
+      "title": "搬家",
+      "time": "12-19 08:00",
+      "details": "完成 2026-12-19 08:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by creation time reversed",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2026-12-20T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-00000000000B",
+     "createdAt": "2026-12-22T02:00:00Z",
+     "title": "买咖啡豆",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000D",
+     "day": "2026-12-19",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-19T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-21",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T12:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-22",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "created",
+    "reversed": true,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "记录时间未知"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000D",
+      "day": "2026-12-19",
+      "title": "搬家",
+      "time": "12-19 08:00",
+      "details": "完成 2026-12-19 08:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "记录于 12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-21",
+      "title": "运动",
+      "time": "12-21 20:00",
+      "details": "完成 2026-12-21 20:00\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "12-22 20:30",
+      "details": "完成 2026-12-22 20:30\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "记录于 12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-22",
+      "title": "买咖啡豆",
+      "time": "12-22 11:00",
+      "details": "完成 2026-12-22 11:00\n记录 2026-12-22 10:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by importance",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "甲",
+     "isDaily": true,
+     "urgency": 1,
+     "importance": 3,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "乙",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 1,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2026-12-23",
+     "title": "丙",
+     "isDaily": true,
+     "urgency": 3,
+     "importance": 3,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "importance",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "重要：高"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2026-12-23",
+      "title": "丙",
+      "time": "12:00",
+      "details": "完成 2026-12-23 12:00\n重要 高 · 紧急 高",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "甲",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 高 · 紧急 低",
+      "live": false
+     },
+     {
+      "group": "重要：低"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "乙",
+      "time": "11:00",
+      "details": "完成 2026-12-23 11:00\n重要 低 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by urgency",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "甲",
+     "isDaily": true,
+     "urgency": 1,
+     "importance": 3,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "乙",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 1,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2026-12-23",
+     "title": "丙",
+     "isDaily": true,
+     "urgency": 3,
+     "importance": 3,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "urgency",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "紧急：高"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2026-12-23",
+      "title": "丙",
+      "time": "12:00",
+      "details": "完成 2026-12-23 12:00\n重要 高 · 紧急 高",
+      "live": false
+     },
+     {
+      "group": "紧急：中"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "乙",
+      "time": "11:00",
+      "details": "完成 2026-12-23 11:00\n重要 低 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "紧急：低"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "甲",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 高 · 紧急 低",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "by title",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "Buy milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "第１００章",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "10 月报告",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000005",
+     "day": "2026-12-23",
+     "title": "🎉 年会",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000006",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000007",
+     "day": "2026-12-23",
+     "title": "zoom 会议",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000008",
+     "day": "2026-12-23",
+     "title": "第１９章",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000009",
+     "day": "2026-12-23",
+     "title": "阿姨生日",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "3 月报告",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "PPT 初稿",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T23:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2026-12-23",
+     "title": "buy milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000D",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "title",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000005",
+      "day": "2026-12-23",
+      "title": "🎉 年会",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "3 月报告",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000004",
+      "day": "2026-12-23",
+      "title": "10 月报告",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000009",
+      "day": "2026-12-23",
+      "title": "阿姨生日",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000008",
+      "day": "2026-12-23",
+      "title": "第１９章",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000003",
+      "day": "2026-12-23",
+      "title": "第１００章",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000006",
+      "day": "2026-12-23",
+      "title": "买咖啡豆",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000D",
+      "day": "2026-12-23",
+      "title": "Buy Milk",
+      "time": "09:00",
+      "details": "完成 2026-12-23 09:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2026-12-23",
+      "title": "buy milk",
+      "time": "08:00",
+      "details": "完成 2026-12-23 08:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-23",
+      "title": "Buy milk",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "PPT 初稿",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000007",
+      "day": "2026-12-23",
+      "title": "zoom 会议",
+      "time": "07:00",
+      "details": "完成 2026-12-23 07:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "ties go by completion time, then id",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000B",
+     "day": "2026-12-23",
+     "title": "b",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000C",
+     "day": "2026-12-23",
+     "title": "c",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:01:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "a",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "importance",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "重要：中"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000C",
+      "day": "2026-12-23",
+      "title": "c",
+      "time": "10:01",
+      "details": "完成 2026-12-23 10:01\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "a",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000B",
+      "day": "2026-12-23",
+      "title": "b",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "filter ignores case and width",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "buy"
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-23",
+      "title": "Buy Milk",
+      "time": "12:00",
+      "details": "完成 2026-12-23 12:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-23",
+      "title": "ＢＵＹ　ＴＥＡ",
+      "time": "11:00",
+      "details": "完成 2026-12-23 11:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "filter with a space",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "buy tea"
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-23",
+      "title": "ＢＵＹ　ＴＥＡ",
+      "time": "11:00",
+      "details": "完成 2026-12-23 11:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "blanks around the filter do not count",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": " 咖啡 "
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000003",
+      "day": "2026-12-23",
+      "title": "买咖啡豆",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000004",
+      "day": "2026-12-23",
+      "title": "咖啡",
+      "time": "09:00",
+      "details": "完成 2026-12-23 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "a filter of blanks is no filter",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "　"
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-23",
+      "title": "Buy Milk",
+      "time": "12:00",
+      "details": "完成 2026-12-23 12:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-23",
+      "title": "ＢＵＹ　ＴＥＡ",
+      "time": "11:00",
+      "details": "完成 2026-12-23 11:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000003",
+      "day": "2026-12-23",
+      "title": "买咖啡豆",
+      "time": "10:00",
+      "details": "完成 2026-12-23 10:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-000000000004",
+      "day": "2026-12-23",
+      "title": "咖啡",
+      "time": "09:00",
+      "details": "完成 2026-12-23 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "time by completion",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-23 20:41\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-22 20:41\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "2025年12月30日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2025-12-30",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2025-12-30 20:41\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "time by title",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2025-12-30",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2025-12-30T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "title",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-23 20:41\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "12-22 20:41",
+      "details": "完成 2026-12-22 20:41\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2025-12-30",
+      "title": "运动",
+      "time": "2025-12-30 20:41",
+      "details": "完成 2025-12-30 20:41\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "details",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2026-12-20T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 3,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000D",
+     "day": "2026-12-21",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 1,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-21T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-22 20:41\n记录 2026-12-20 09:00\n重要 高 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月21日 周一"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000D",
+      "day": "2026-12-21",
+      "title": "搬家",
+      "time": "08:00",
+      "details": "完成 2026-12-21 08:00\n重要 中 · 紧急 低",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "only today's line is live",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2026-12-20T01:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000D",
+     "day": "2026-12-23",
+     "title": "搬家",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T00:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T12:41:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "12月23日 周三"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "20:41",
+      "details": "完成 2026-12-23 20:41\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": true
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000D",
+      "day": "2026-12-23",
+      "title": "搬家",
+      "time": "08:00",
+      "details": "完成 2026-12-23 08:00\n重要 中 · 紧急 中",
+      "live": false
+     },
+     {
+      "group": "12月22日 周二"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-22",
+      "title": "运动",
+      "time": "20:30",
+      "details": "完成 2026-12-22 20:30\n记录 2026-12-20 09:00\n重要 中 · 紧急 中",
+      "live": false
+     }
+    ],
+    "emptyText": null
+   }
+  },
+  {
+   "name": "empty today",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "today",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "今天还没有完成的事项"
+   }
+  },
+  {
+   "name": "empty 3 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "3",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "最近 3 天没有完成的事项"
+   }
+  },
+  {
+   "name": "empty 7 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "7",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "最近 7 天没有完成的事项"
+   }
+  },
+  {
+   "name": "empty 30 days",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "30",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "最近 30 天没有完成的事项"
+   }
+  },
+  {
+   "name": "empty all",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "还没有完成过事项"
+   }
+  },
+  {
+   "name": "not found in the range",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "7",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "没有的"
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "这个范围里没有。"
+   }
+  },
+  {
+   "name": "not found anywhere",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-23",
+     "title": "Buy Milk",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T04:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-23",
+     "title": "ＢＵＹ　ＴＥＡ",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T03:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000003",
+     "day": "2026-12-23",
+     "title": "买咖啡豆",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T02:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-000000000004",
+     "day": "2026-12-23",
+     "title": "咖啡",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-23T01:00:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "all",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "没有的"
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "没有找到。"
+   }
+  },
+  {
+   "name": "blanks in an empty list",
+   "now": "2026-12-23T13:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [],
+   "results": [],
+   "query": {
+    "range": "7",
+    "sort": "completed",
+    "reversed": false,
+    "filter": "　"
+   },
+   "expect": {
+    "lines": [],
+    "emptyText": "最近 7 天没有完成的事项"
+   }
+  },
+  {
+   "name": "today and the day of making are local days",
+   "now": "2026-12-22T23:00:00Z",
+   "zone": "Asia/Shanghai",
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-00000000000A",
+     "createdAt": "2026-12-19T23:00:00Z",
+     "title": "运动",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T22:30:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-22",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T12:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    },
+    {
+     "todoId": "00000000-0000-4000-8000-00000000000A",
+     "day": "2026-12-23",
+     "title": "运动",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-22T22:30:00Z",
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000
+     }
+    }
+   ],
+   "query": {
+    "range": "today",
+    "sort": "created",
+    "reversed": false,
+    "filter": ""
+   },
+   "expect": {
+    "lines": [
+     {
+      "group": "记录于 12月20日 周日"
+     },
+     {
+      "todoId": "00000000-0000-4000-8000-00000000000A",
+      "day": "2026-12-23",
+      "title": "运动",
+      "time": "06:30",
+      "details": "完成 2026-12-23 06:30\n记录 2026-12-20 07:00\n重要 中 · 紧急 中",
+      "live": true
+     }
+    ],
+    "emptyText": null
+   }
+  }
+ ]
+}

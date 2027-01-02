@@ -9,7 +9,7 @@ let specDirectory: URL = Bundle.module.url(forResource: "spec-tests", withExtens
 let clientSpecFiles: [String] = [
     "times.json", "records.json", "positions.json", "placement.json", "toggle.json",
     "edits.json", "days.json", "dayclose.json", "exchanges.json", "alerts.json",
-    "display.json", "overlay.json", "export.json",
+    "display.json", "overlay.json", "export.json", "completions.json", "history.json", "timechoices.json",
 ]
 
 struct SpecError: Error, CustomStringConvertible {
