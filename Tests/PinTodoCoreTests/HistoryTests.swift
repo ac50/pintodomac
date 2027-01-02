@@ -57,8 +57,8 @@ final class HistoryTests: XCTestCase {
                                   Todo(id: b, title: "买咖啡豆", createdAt: created)])
         board.tick(a, at: at("2026-12-23 20:00"), calendar: cal)
         let list = HistoryList()
-        func ask(_ query: HistoryQuery, at now: Date, _ calendar: Calendar = cal) -> [String] {
-            outline(list.page(of: board, query, filter: "", limit: 1000, at: now, calendar: calendar))
+        func ask(_ query: HistoryQuery, at now: Date, _ calendar: Calendar = cal, filter: String = "") -> [String] {
+            outline(list.page(of: board, query, filter: filter, limit: 1000, at: now, calendar: calendar))
         }
         let today = HistoryQuery(range: .today)
         XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "运动 20:00"])
@@ -77,6 +77,8 @@ final class HistoryTests: XCTestCase {
         XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "买咖啡豆 20:30", "运动 20:00"])
         XCTAssertEqual(ask(HistoryQuery(range: .today, reversed: true), at: now),
                        ["# 12月23日 周三", "运动 20:00", "买咖啡豆 20:30"])
+        XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "买咖啡豆 20:30", "运动 20:00"])
+        XCTAssertEqual(ask(today, at: now, filter: "咖啡"), ["# 12月23日 周三", "买咖啡豆 20:30"])
         XCTAssertEqual(ask(today, at: now), ["# 12月23日 周三", "买咖啡豆 20:30", "运动 20:00"])
         let results = board.results
         board.delete(b, at: now, calendar: cal)
